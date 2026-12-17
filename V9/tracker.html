@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Tracker | Sub-Saviours (UN SDG 14)</title>
+  <meta name="description" content="Trace where everyday waste ends up and learn how to protect marine life with Sub-Saviours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- STICKY HEADER & NAV -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sub-Saviours Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0B7285" stroke="#032B33" stroke-width="4" />
+          <path d="M12 38C18 33 24 33 30 38C36 43 44 43 52 37" stroke="#F2FCF9" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="31" cy="27" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+          <circle cx="46" cy="25" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+          <circle cx="47.5" cy="24" r="1.5" fill="#032B33" />
+          <path d="M23 34L17 40M36 35L39 42" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span>Sub-Saviours</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html" class="active" aria-current="page">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">&#9790;</span><span class="theme-label"> Dark</span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- PAGE BANNER -->
+    <section class="hero hero-compact">
+      <div class="sunbeams" aria-hidden="true"></div>
+      <div class="container hero-banner-inner">
+        <div class="sdg-pill">
+          <span class="sdg-dot" aria-hidden="true"></span>
+          <span>Sub-Saviours &bull; UN SDG 14</span>
+        </div>
+        <h1>Waste Tracker</h1>
+        <p class="hero-sub">
+          See where everyday rubbish travels once it leaves your hands and how smarter disposal keeps our reefs clean.
+        </p>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-fill" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38 L1440,70 L0,70 Z" />
+          <path class="wave-stroke" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38" fill="none" stroke-width="4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- WASTE TRACKER TOOL -->
+    <section class="section" id="waste-tracker">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Tool</span>
+          <h2>Where Does Your Waste End Up?</h2>
+          <p>
+            Pick an everyday item and choose where it gets dumped. See the journey it takes, its impact on marine life, and how to make an ocean-friendly swap.
+          </p>
+        </div>
+
+        <div class="tracker-layout">
+          <form class="tracker-panel" id="wasteForm" aria-label="Waste Tracker inputs">
+            <h3>1. Choose Your Waste &amp; Spot</h3>
+
+            <fieldset class="field-group">
+              <legend>What type of waste is it?</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-bottle" value="bottle" checked />
+                  <label class="choice-label" for="w-bottle">
+                    <span class="choice-emoji" aria-hidden="true">&#129524;</span>
+                    <span>Plastic Bottle</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-bag" value="bag" />
+                  <label class="choice-label" for="w-bag">
+                    <span class="choice-emoji" aria-hidden="true">&#128717;</span>
+                    <span>Plastic Bag</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-foam" value="foam" />
+                  <label class="choice-label" for="w-foam">
+                    <span class="choice-emoji" aria-hidden="true">&#129377;</span>
+                    <span>Foam Food Box</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-can" value="can" />
+                  <label class="choice-label" for="w-can">
+                    <span class="choice-emoji" aria-hidden="true">&#129387;</span>
+                    <span>Aluminium Can</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-food" value="food" />
+                  <label class="choice-label" for="w-food">
+                    <span class="choice-emoji" aria-hidden="true">&#127820;</span>
+                    <span>Food Scraps</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-line" value="line" />
+                  <label class="choice-label" for="w-line">
+                    <span class="choice-emoji" aria-hidden="true">&#129693;</span>
+                    <span>Fishing Line</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Where did it get dumped or placed?</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-drain" value="drain" checked />
+                  <label class="choice-label" for="p-drain">
+                    <span class="choice-emoji" aria-hidden="true">&#127754;</span>
+                    <span>Roadside Drain (Longkang)</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-beach" value="beach" />
+                  <label class="choice-label" for="p-beach">
+                    <span class="choice-emoji" aria-hidden="true">&#127958;</span>
+                    <span>Beach / Waterfront</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-general" value="general" />
+                  <label class="choice-label" for="p-general">
+                    <span class="choice-emoji" aria-hidden="true">&#128465;</span>
+                    <span>General Rubbish Bin</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-recycle" value="recycle" />
+                  <label class="choice-label" for="p-recycle">
+                    <span class="choice-emoji" aria-hidden="true">&#9851;</span>
+                    <span>Blue Recycling Bin (Clean)</span>
+                  </label>
+                </div>
+                <div class="choice-option" style="grid-column: 1 / -1;">
+                  <input type="radio" name="dumpPlace" id="p-compost" value="compost" />
+                  <label class="choice-label" for="p-compost">
+                    <span class="choice-emoji" aria-hidden="true">&#127793;</span>
+                    <span>Compost / Food Waste Digester</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Compact Mobile Preview Bar -->
+            <div class="mobile-tracker-bar" id="mobilePreviewBar" aria-hidden="true">
+              Preview: <strong id="mobilePreviewText">Plastic Bottle placed in Roadside Drain (Longkang) — High Ocean Risk</strong>. Tap below to view the full journey.
+            </div>
+
+            <button type="submit" class="btn btn-coral" style="width: 100%;">Trace This Waste</button>
+          </form>
+
+          <!-- Polite Screen-Reader Announcer (fires only on Submit to prevent radio chatter) -->
+          <div id="trackerAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="result-card" id="trackerResult" tabindex="-1">
+            <div class="result-top">
+              <div class="result-top-text">
+                <h3>2. See Where It Ends Up</h3>
+                <p class="result-headline" id="resHeadline">Plastic Bottle placed in Roadside Drain (Longkang)</p>
+              </div>
+              <span class="risk-badge risk-high" id="resBadge">High Ocean Risk</span>
+            </div>
+            <div class="result-body">
+              <div class="journey-steps" id="resSteps"></div>
+
+              <div class="impact-box">
+                <h4>Environmental Impact</h4>
+                <p id="resImpact"></p>
+              </div>
+
+              <div class="impact-box consequences">
+                <h4>Consequences for Marine Life</h4>
+                <p id="resConsequences"></p>
+              </div>
+
+              <div class="impact-box swap">
+                <h4>Sub-Saviour Action</h4>
+                <p id="resSwap"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MORE ITEMS TO BIN? AI HELPER CARD -->
+        <article class="more-items-card" id="moreItemsCard" aria-labelledby="moreItemsHeading">
+          <div class="more-items-header">
+            <div>
+              <span class="eyebrow">Ocean-Safe Bin Helper</span>
+              <h3 id="moreItemsHeading">More Items to bin?</h3>
+              <p class="more-items-intro">
+                Have another everyday item that could harm marine life if binned wrongly (like a paper bag or old clothes)? Type it below or press <strong>Get an idea</strong> for a quick way to bin or reuse it safely.
+              </p>
+            </div>
+          </div>
+
+          <form id="moreItemsForm" class="more-items-form" novalidate>
+            <div class="more-input-head">
+              <label for="otherItemInput" class="more-input-label">Other item to bin (max 30 characters)</label>
+              <span class="char-counter" id="otherItemCounter" aria-live="off">0 / 30</span>
+            </div>
+
+            <div class="more-input-row">
+              <input
+                type="text"
+                id="otherItemInput"
+                name="otherItem"
+                class="more-text-input"
+                maxlength="30"
+                autocomplete="off"
+                placeholder="e.g. paper bag, old clothes"
+                aria-describedby="morePrivacyNote moreItemError"
+              />
+              <div class="more-btn-group">
+                <button type="submit" class="btn btn-coral" id="askBinBtn">Check How to Bin</button>
+                <button type="button" class="btn btn-seafoam" id="ideaBtn">Get an idea</button>
+              </div>
+            </div>
+
+            <p class="more-privacy-note" id="morePrivacyNote">
+              Do not type names or personal details. Your words are sent to Pollinations.ai.
+            </p>
+
+            <p class="more-error-msg" id="moreItemError" role="alert" hidden></p>
+            <p class="more-cooldown-msg" id="moreCooldownMsg" hidden></p>
+          </form>
+
+          <!-- Polite Screen-Reader Announcer for AI Helper -->
+          <div id="moreItemsAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+          <!-- Speech Bubble Response -->
+          <div class="speech-bubble-wrap" id="speechBubbleWrap" hidden>
+            <div class="speech-bubble" id="speechBubble" tabindex="-1" aria-busy="false">
+              <div class="speech-bubble-head">
+                <span class="speech-label" id="speechLabel">More solutions - check before you try it</span>
+                <span class="speech-item-tag" id="speechItemTag" hidden></span>
+              </div>
+              <p class="speech-text" id="speechText"></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH CREDITS -->
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <h2 class="sr-only">Site Information and Credits</h2>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#1698AF" stroke="#032B33" stroke-width="4" />
+              <ellipse cx="31" cy="29" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+              <circle cx="46" cy="27" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+            </svg>
+            <span>Sub-Saviours</span>
+          </div>
+          <p style="margin:0; max-width: 38ch;">
+            A student-friendly learning site championing <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. Built for young ocean defenders and their families.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#sources-list">Official Sources</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Credits &amp; Data Note</h3>
+          <p style="margin:0 0 0.6rem; font-size: 0.93rem;">
+            Created by the <strong>Sub-Saviours Student Team</strong> with clean 2D inline vector graphics, HTML5 Canvas, and Google Fonts (<em>Fredoka</em> &amp; <em>Plus Jakarta Sans</em>).
+          </p>
+          <p style="margin:0; font-size: 0.88rem;">
+            View our full list of verified agencies on the <a href="about.html#sources-list" class="banner-link">Official Sources</a> section.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sub-Saviours &bull; Youth Action for UN SDG 14</span>
+        <span>No personal data collected &bull; Ready for GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* =========================================
+       WASTE TRACKER LOGIC
+    ========================================= */
+    (function setupWasteTracker() {
+      const form = document.getElementById('wasteForm');
+      if (!form) return;
+      const resultCard = document.getElementById('trackerResult');
+      const resHeadline = document.getElementById('resHeadline');
+      const resBadge = document.getElementById('resBadge');
+      const resSteps = document.getElementById('resSteps');
+      const resImpact = document.getElementById('resImpact');
+      const resConsequences = document.getElementById('resConsequences');
+      const resSwap = document.getElementById('resSwap');
+      const mobilePreviewText = document.getElementById('mobilePreviewText');
+      const trackerAnnouncer = document.getElementById('trackerAnnouncer');
+
+      const itemMeta = {
+        bottle: {
+          name: 'Plastic Bottle',
+          recyclable: true,
+          compostable: false,
+          marineHarm: 'Estimated to persist for around <strong>450 years</strong> in marine waters, fragmenting into microplastics under sunlight and waves rather than truly biodegrading (Source: NOAA Marine Debris). Small fragments are easily swallowed by filter-feeding fish and reef organisms.',
+          swap: 'Carry a reusable metal or BPA-free bottle. If you buy a drink bottle, empty, rinse, and place it in a clean blue recycling bin.'
+        },
+        bag: {
+          name: 'Plastic Bag',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Drifts effortlessly in ocean currents and closely resembles jellyfish — a favourite meal of sea turtles. Research cited by conservation agencies estimates that <strong>over half of the world\'s sea turtles</strong> have ingested plastic, which can block their digestive tracts (Source: UNEP).',
+          swap: 'Pack a foldable cloth tote bag in your school bag or family car so you can refuse single-use carrier bags.'
+        },
+        foam: {
+          name: 'Foam Food Box',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Breaks apart easily in sunlight and waves into lightweight beads that float on the surface and absorb chemical pollutants instead of biodegrading (Source: NOAA Marine Debris). Seabirds and young reef fish mistake these foam pellets for fish eggs.',
+          swap: 'Bring your own reusable takeaway container when ordering dabao (takeaway) food with your family.'
+        },
+        can: {
+          name: 'Aluminium Can',
+          recyclable: true,
+          compostable: false,
+          marineHarm: 'Sinks onto coral reefs and seagrass beds, taking an estimated <strong>80 to 200 years</strong> to corrode in seawater while jagged edges risk injuring bottom-dwelling creatures (Source: NOAA Marine Debris).',
+          swap: 'Aluminium is infinitely recyclable! Empty and rinse your can, then place it into a blue recycling bin.'
+        },
+        food: {
+          name: 'Food Scraps',
+          recyclable: false,
+          compostable: true,
+          marineHarm: 'Rotting food washed into coastal waters adds excess nutrients that trigger algal blooms and low-oxygen <strong>hypoxic dead zones</strong> where fish and corals cannot survive (Source: NOAA Ocean Service).',
+          swap: 'Order only what you can finish, save leftovers for the next meal, or use a school or home compost bin.'
+        },
+        line: {
+          name: 'Fishing Line',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Nearly invisible underwater and estimated to persist for up to <strong>600 years</strong> in the ocean (Source: NOAA Marine Debris), discarded monofilament line wraps tightly around turtle flippers, coral branches, and seabird legs.',
+          swap: 'Always spool up spare fishing line, cut tangled scraps into short pieces before binning securely, or use dedicated fishing-line recycling drop-offs.'
+        }
+      };
+
+      const placeMeta = {
+        drain: { name: 'Roadside Drain (Longkang)' },
+        beach: { name: 'Beach / Waterfront' },
+        general: { name: 'General Rubbish Bin' },
+        recycle: { name: 'Blue Recycling Bin (Clean)' },
+        compost: { name: 'Compost / Food Digester' }
+      };
+
+      function evaluateWaste(typeKey, placeKey) {
+        const item = itemMeta[typeKey];
+
+        if (placeKey === 'drain') {
+          return {
+            riskClass: 'risk-high',
+            riskLabel: 'High Ocean Risk',
+            steps: [
+              { title: 'Roadside Drain', text: `Your ${item.name.toLowerCase()} drops into the stormwater drain system.` },
+              { title: 'Canals & Catchments', text: 'Rainwater flushes litter rapidly through drains toward reservoirs and coastal outlets.' },
+              { title: 'Waterways & Reefs', text: 'Uncaptured litter that slips past drain traps reaches coastal marine habitats.' }
+            ],
+            impact: 'Singapore keeps stormwater drains separate from sewers so rainwater flows directly to reservoirs and coastal waterways (Source: PUB Singapore). Even with litter traps along catchments, keeping longkangs litter-free is vital to stop debris reaching our waters.',
+            consequences: item.marineHarm,
+            swap: item.swap
+          };
+        }
+
+        if (placeKey === 'beach') {
+          return {
+            riskClass: 'risk-high',
+            riskLabel: 'High Ocean Risk',
+            steps: [
+              { title: 'Shoreline', text: `Your ${item.name.toLowerCase()} sits exposed to coastal wind and waves.` },
+              { title: 'Incoming Tide', text: 'The next high tide or gust pulls the item straight into shallow coastal waters.' },
+              { title: 'Marine Habitat', text: 'It drifts into reefs, mangroves, or open ocean gyres.' }
+            ],
+            impact: 'Coastal litter enters marine ecosystems almost immediately, adding to the estimated <strong>80% of marine pollution</strong> that originates from land-based sources (Source: UNEP).',
+            consequences: item.marineHarm,
+            swap: `Take everything you bring to the beach back home with you, and pick up stray litter safely with tongs. ${item.swap}` }; }  if (placeKey === 'general') { return { riskClass: 'risk-medium', riskLabel: 'Contained, But Wasteful', steps: [ { title: 'General Bin', text: `Your ${item.name.toLowerCase()} is collected by municipal waste trucks.` },
+              { title: 'Treatment Plant', text: 'Mixed rubbish is sorted or processed through waste-to-energy incineration or landfilling.' },
+              { title: 'Landfill Space', text: 'Ash or buried waste takes up finite landfill capacity instead of being reused.' }
+            ],
+            impact: `Binning properly keeps the ${item.name.toLowerCase()} out of the ocean, which is much better than littering! However, Singapore's sole landfill, <strong>Semakau Landfill</strong>, is projected to fill up by <strong>2035</strong> unless waste generation is reduced (Source: NEA Singapore).`,
+            consequences: item.recyclable || item.compostable
+              ? 'No direct marine litter here, though producing brand-new materials from scratch increases carbon emissions—and the ocean absorbs roughly <strong>90% of excess global heat</strong>, driving coral bleaching (Source: UN SDG 14).'
+              : 'Keeping non-recyclable waste inside a covered bin stops wind and rain from carrying it to the coast, protecting nearby marine wildlife.',
+            swap: item.swap
+          };
+        }
+
+        if (placeKey === 'recycle') {
+          if (item.recyclable) {
+            return {
+              riskClass: 'risk-low',
+              riskLabel: 'Ocean-Friendly Choice!',
+              steps: [
+                { title: 'Blue Recycling Bin', text: `Your clean ${item.name.toLowerCase()} stays dry and uncontaminated.` },
+                { title: 'Sorting Facility', text: 'Materials recovery machines separate it cleanly by type.' },
+                { title: 'Second Life', text: 'It is remade into new products instead of polluting rivers or reefs.' }
+              ],
+              impact: `Great job! Recycling clean ${item.name.toLowerCase()}s saves raw materials and energy—for instance, recycling aluminium cans saves up to <strong>95% of the energy</strong> needed to make new cans from raw ore (Source: US EPA).`,
+              consequences: 'Lower manufacturing emissions help slow ocean warming and acidification—since the ocean absorbs roughly <strong>one-quarter of human CO2 emissions</strong>, cutting emissions protects coral skeletons and shells (Source: UN SDG 14).',
+              swap: 'Keep it up! Always check that items are empty, rinsed, and dry — and remind family members to reuse before recycling.'
+            };
+          }
+
+          return {
+            riskClass: 'risk-medium',
+            riskLabel: 'Recycling Contamination!',
+            steps: [
+              { title: 'Blue Recycling Bin', text: `A ${item.name.toLowerCase()} does not belong in standard kerbside recycling.` },
+              { title: 'Batch Contamination', text: 'Non-recyclables or food residue can jam sorters or spoil clean paper and plastics.' },
+              { title: 'Diverted to Incineration', text: 'Around <strong>40% of items</strong> placed in Singapore\'s blue recycling bins are non-recyclable or contaminated, causing rejected loads to be incinerated as general waste (Source: NEA Singapore).' }
+            ],
+            impact: 'Even with good intentions, "wish-cycling" lowers recovery and holds back Singapore\'s domestic recycling rate (Source: NEA Singapore).',
+            consequences: 'When recyclable loads are rejected, more virgin plastics and metals must be produced, increasing climate pressure on ocean ecosystems.',
+            swap: item.swap
+          };
+        }
+
+        if (item.compostable) {
+          return {
+            riskClass: 'risk-low',
+            riskLabel: 'Ocean-Friendly Choice!',
+            steps: [
+              { title: 'Compost / Digester', text: 'Your food scraps are separated from plastics and general waste.' },
+              { title: 'Natural Breakdown', text: 'Microbes break down organic matter safely without polluting drains.' },
+              { title: 'Rich Soil Nutrients', text: 'Finished compost feeds gardens and trees instead of filling landfills.' }
+            ],
+            impact: 'Composting keeps organic scraps out of the general waste stream—where food waste makes up roughly <strong>11% of Singapore\'s total waste</strong>—while returning nutrients to soil (Source: NEA Singapore).',
+            consequences: 'Cleaner runoff and fewer greenhouse gases mean cooler, clearer coastal waters where coral reefs and seagrass can thrive.',
+            swap: 'Awesome habit! Pair composting with planning family meals carefully so even less food goes uneaten.'
+          };
+        }
+
+        return {
+          riskClass: 'risk-medium',
+          riskLabel: 'Wrong Bin — Does Not Compost',
+          steps: [
+            { title: 'Compost Bin', text: `A ${item.name.toLowerCase()} cannot break down naturally in compost.` },
+            { title: 'Soil Pollution', text: 'Synthetic fragments or metal pieces contaminate the finished compost.' },
+            { title: 'Runoff Risk', text: 'Tiny particles spread onto gardens can wash into drains during heavy rain.' }
+          ],
+          impact: 'Plastics, metals, and synthetic lines do not biodegrade in compost piles and contaminate finished soil amendments (Source: US EPA).',
+          consequences: 'If fragmented plastics wash from soil into nearby storm drains, they can eventually reach coastal waters and harm small marine feeders.',
+          swap: item.swap
+        };
+      }
+
+      function renderResult(announce) {
+        const wasteType = form.elements.wasteType.value;
+        const dumpPlace = form.elements.dumpPlace.value;
+        const data = evaluateWaste(wasteType, dumpPlace);
+        const summaryText = `${itemMeta[wasteType].name} placed in ${placeMeta[dumpPlace].name}`;  resHeadline.textContent = summaryText; resBadge.className = `risk-badge ${data.riskClass}`;
+        resBadge.textContent = data.riskLabel;
+
+        if (mobilePreviewText) {
+          mobilePreviewText.textContent = `${summaryText} —${data.riskLabel}`;
+        }
+
+        resSteps.innerHTML = data.steps.map((step, idx) => `
+          <div class="journey-step">
+            <span class="step-num" aria-hidden="true">${idx + 1}</span>
+            <h4><span class="sr-only">Step ${idx + 1}: </span>${step.title}</h4>
+            <p>${step.text}</p>
+          </div>
+        `).join('');
+
+        resImpact.innerHTML = data.impact;
+        resConsequences.innerHTML = data.consequences;
+        resSwap.innerHTML = data.swap;
+
+        if (announce && trackerAnnouncer) {
+          trackerAnnouncer.textContent = `Updated result: ${summaryText}.${data.riskLabel}.`;
+        }
+      }
+
+      form.addEventListener('change', () => renderResult(false));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderResult(true);
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        resultCard.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'nearest'
+        });
+        resultCard.focus({ preventScroll: true });
+      });
+
+      renderResult(false);
+    })();
+
+    /* =========================================
+       MORE ITEMS TO BIN? (Pollinations.ai Helper)
+    ========================================= */
+    (function setupMoreItemsHelper() {
+      const form = document.getElementById('moreItemsForm');
+      const input = document.getElementById('otherItemInput');
+      const counter = document.getElementById('otherItemCounter');
+      const askBtn = document.getElementById('askBinBtn');
+      const ideaBtn = document.getElementById('ideaBtn');
+      const errorEl = document.getElementById('moreItemError');
+      const cooldownEl = document.getElementById('moreCooldownMsg');
+      const announcer = document.getElementById('moreItemsAnnouncer');
+      const bubbleWrap = document.getElementById('speechBubbleWrap');
+      const bubble = document.getElementById('speechBubble');
+      const speechLabel = document.getElementById('speechLabel');
+      const speechItemTag = document.getElementById('speechItemTag');
+      const speechText = document.getElementById('speechText');
+
+      if (!form || !input || !askBtn || !ideaBtn) return;
+
+      const MAX_CHARS = 30;
+      const MAX_WORDS = 60;
+      const TIMEOUT_MS = 15000;
+      const COOLDOWN_MS = 30000;
+      const PROMPT_TEMPLATE = 'Give one practical, kid-friendly solution under 40 words to bin other items. Plain text only.';
+
+      const sampleItems = [
+        'paper bag',
+        'old clothes',
+        'wet wipes',
+        'old batteries',
+        'drink carton',
+        'broken umbrella'
+      ];
+
+      const savedSolutions = [
+        {
+          keywords: ['paper', 'bag', 'cardboard', 'box'],
+          text: 'Reuse clean, dry paper bags or flatten them into a blue recycling bin. Put oily or wet paper bags into a covered general rubbish bin so they do not spoil clean recyclables.'
+        },
+        {
+          keywords: ['cloth', 'shirt', 'jeans', 'shoe', 'fabric', 'towel'],
+          text: 'Wash wearable old clothes and donate them to charity or a textile recycling bin. Cut worn cotton pieces into cleaning cloths so fewer synthetic fibres end up polluting waterways.'
+        },
+        {
+          keywords: ['wipe', 'tissue', 'napkin', 'mask', 'straw'],
+          text: 'Never flush wet wipes or drop tissues near roadside drains, because hidden plastic fibres can wash to sea. Always place used wipes tightly inside a covered general rubbish bin.'
+        },
+        {
+          keywords: ['battery', 'batteries', 'cable', 'phone', 'charger', 'bulb'],
+          text: 'Never bin old batteries or cables in general waste or near drains, as leaking metals harm water life. Drop them into an official e-waste recycling bin at malls or community clubs.'
+        },
+        {
+          keywords: ['carton', 'cup', 'wrapper', 'foil', 'umbrella', 'pen'],
+          text: 'Empty and rinse clean drink cartons before placing them in a blue recycling bin. Put mixed-material wrappers, plastic-lined cups, or broken items in a covered general rubbish bin so wind cannot blow them to sea.'
+        }
+      ];
+
+      let isLoading = false;
+      let cooldownEndsAt = 0;
+      let cooldownTimer = null;
+      let ideaIndex = 0;
+      let savedIndex = 0;
+
+      function announce(message) {
+        if (!announcer) return;
+        announcer.textContent = '';
+        window.setTimeout(() => {
+          announcer.textContent = message;
+        }, 20);
+      }
+
+      function updateCounter() {
+        const len = input.value.length;
+        counter.textContent = `${len} /${MAX_CHARS}`;
+      }
+
+      function showError(message) {
+        errorEl.textContent = message;
+        errorEl.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      }
+
+      function clearError() {
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+        input.removeAttribute('aria-invalid');
+      }
+
+      function sanitizePlainText(raw) {
+        return String(raw || '')
+          .replace(/[`*_#>]+/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function cutToMaxWords(text, limit) {
+        const words = text.trim().split(/\s+/).filter(Boolean);
+        if (words.length <= limit) return words.join(' ');
+        return words.slice(0, limit).join(' ') + '…';
+      }
+
+      function pickSavedSolution(itemText) {
+        const lower = itemText.toLowerCase();
+        const matched = savedSolutions.find((entry) =>
+          entry.keywords.some((kw) => lower.includes(kw))
+        );
+        if (matched) return matched.text;
+        const picked = savedSolutions[savedIndex % savedSolutions.length].text;
+        savedIndex++;
+        return picked;
+      }
+
+      function setButtonsDisabled(disabled, loadingText) {
+        askBtn.disabled = disabled;
+        ideaBtn.disabled = disabled;
+        askBtn.textContent = loadingText || 'Check How to Bin';
+      }
+
+      function updateCooldownUI() {
+        const remainingMs = cooldownEndsAt - Date.now();
+        if (remainingMs <= 0) {
+          if (cooldownTimer) {
+            window.clearInterval(cooldownTimer);
+            cooldownTimer = null;
+          }
+          cooldownEndsAt = 0;
+          cooldownEl.hidden = true;
+          cooldownEl.textContent = '';
+          if (!isLoading) {
+            setButtonsDisabled(false);
+            announce('Ready for another item.');
+          }
+          return;
+        }
+
+        const secondsLeft = Math.ceil(remainingMs / 1000);
+        if (!isLoading) {
+          setButtonsDisabled(true);
+          cooldownEl.textContent = `Please wait ${secondsLeft}s before sending another request.`;
+          cooldownEl.hidden = false;
+        }
+      }
+
+      function startCooldown() {
+        cooldownEndsAt = Date.now() + COOLDOWN_MS;
+        if (cooldownTimer) window.clearInterval(cooldownTimer);
+        cooldownTimer = window.setInterval(updateCooldownUI, 250);
+      }
+
+      function showBubble(labelText, bodyText, itemText, isSaved) {
+        bubbleWrap.hidden = false;
+        bubble.setAttribute('aria-busy', 'false');
+        bubble.classList.toggle('is-saved', Boolean(isSaved));
+        speechLabel.textContent = labelText;
+
+        if (itemText) {
+          speechItemTag.textContent = `Item: ${itemText}`;
+          speechItemTag.hidden = false;
+        } else {
+          speechItemTag.hidden = true;
+        }
+
+        speechText.textContent = bodyText;
+      }
+
+      async function requestSolution(rawItem) {
+        if (isLoading) return;
+        if (cooldownEndsAt > Date.now()) {
+          updateCooldownUI();
+          return;
+        }
+
+        const cleanItem = rawItem.replace(/\s+/g, ' ').trim();
+        if (!cleanItem) {
+          showError('Please type an item (for example: paper bag or old clothes), or press "Get an idea".');
+          input.focus();
+          return;
+        }
+
+        if (cleanItem.length > MAX_CHARS) {
+          showError(`Please keep your item to ${MAX_CHARS} characters or fewer.`);
+          input.focus();
+          return;
+        }
+
+        clearError();
+        isLoading = true;
+        startCooldown();
+        setButtonsDisabled(true, 'Thinking...');
+
+        bubbleWrap.hidden = false;
+        bubble.classList.remove('is-saved');
+        bubble.setAttribute('aria-busy', 'true');
+        speechLabel.textContent = 'Thinking...';
+        speechItemTag.textContent = `Item: ${cleanItem}`;
+        speechItemTag.hidden = false;
+        speechText.textContent = 'Thinking...';
+        cooldownEl.hidden = true;
+        announce('Thinking...');
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+        try {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            throw new Error('Offline');
+          }
+
+          /* Always wrap user input inside the fixed prompt template; never send user words alone */
+          const fullQuestion = `${PROMPT_TEMPLATE} Item: ${cleanItem}.`;
+          const endpoint = `https://text.pollinations.ai/${encodeURIComponent(fullQuestion)}`;
+
+          const response = await fetch(endpoint, {
+            method: 'GET',
+            headers: { Accept: 'text/plain' },
+            signal: controller.signal
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const rawReply = await response.text();
+          const plainReply = sanitizePlainText(rawReply);
+
+          if (!plainReply) {
+            throw new Error('Empty reply');
+          }
+
+          const finalReply = cutToMaxWords(plainReply, MAX_WORDS);
+          showBubble('More solutions - check before you try it', finalReply, cleanItem, false);
+          announce(`More solutions, check before you try it: ${finalReply}`);
+        } catch (_) {
+          const fallbackText = cutToMaxWords(pickSavedSolution(cleanItem), MAX_WORDS);
+          showBubble('Saved solution - the AI is busy', fallbackText, cleanItem, true);
+          announce(`Saved solution, the AI is busy: ${fallbackText}`);
+        } finally {
+          window.clearTimeout(timeoutId);
+          isLoading = false;
+          updateCooldownUI();
+        }
+      }
+
+      input.addEventListener('input', () => {
+        updateCounter();
+        if (!errorEl.hidden) clearError();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        requestSolution(input.value);
+      });
+
+      ideaBtn.addEventListener('click', () => {
+        if (isLoading || cooldownEndsAt > Date.now()) {
+          updateCooldownUI();
+          return;
+        }
+        const pickedItem = sampleItems[ideaIndex % sampleItems.length];
+        ideaIndex++;
+        input.value = pickedItem;
+        updateCounter();
+        clearError();
+        requestSolution(pickedItem);
+      });
+
+      updateCounter();
+    })();
+  </script>
+</body>
+</html>

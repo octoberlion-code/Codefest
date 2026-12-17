@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sub-Saviours | Help Life Below Water (UN SDG 14)</title>
+  <meta name="description" content="Sub-Saviours: an interactive guide for students aged 11–14 and their families to protect marine life under UN SDG 14." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- STICKY HEADER & NAV -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sub-Saviours Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0B7285" stroke="#032B33" stroke-width="4" />
+          <path d="M12 38C18 33 24 33 30 38C36 43 44 43 52 37" stroke="#F2FCF9" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="31" cy="27" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+          <circle cx="46" cy="25" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+          <circle cx="47.5" cy="24" r="1.5" fill="#032B33" />
+          <path d="M23 34L17 40M36 35L39 42" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span>Sub-Saviours</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          &#9790; Dark
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="top">
+      <div class="sunbeams" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="sdg-pill">
+            <span class="sdg-dot" aria-hidden="true"></span>
+            <span>UN SDG 14 &bull; Life Below Water</span>
+          </div>
+          <h1>Become a Sub-Saviour for Our Reefs.</h1>
+          <p class="hero-sub">
+            Our oceans keep the planet breathing and shelter vibrant marine life. Discover how everyday choices by students and families can turn the tide on ocean pollution.
+          </p>
+          <div class="hero-actions">
+            <a href="#the-problem" class="btn btn-coral">
+              <span>Dive Down</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="#032B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#minigame" class="btn btn-seafoam">Play Reef Rush</a>
+          </div>
+        </div>
+
+        <!-- Clean 2D Vector Sunlit Reef Illustration -->
+        <div class="hero-art">
+          <svg viewBox="0 0 420 340" fill="none" role="img" aria-label="2D vector illustration of a friendly sea turtle swimming over sunlit coral reefs">
+            <circle cx="215" cy="168" r="138" fill="#064E5B" stroke="#032B33" stroke-width="5" />
+            <path d="M108 82L205 32L272 288L142 295Z" fill="#F2FCF9" fill-opacity="0.12" />
+            <path d="M108 264C108 230 120 210 132 210C140 210 144 222 140 236C149 224 162 224 164 238C166 250 156 266 154 278H116Z" fill="#FF6B4A" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M275 280C272 252 284 228 298 228C308 228 310 242 304 252C314 242 328 245 328 259C328 270 318 278 312 284H275Z" fill="#FF8E72" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M180 296C174 272 190 256 184 234" stroke="#F2FCF9" stroke-width="7" stroke-linecap="round" />
+            <path d="M180 296C174 272 190 256 184 234" stroke="#1698AF" stroke-width="3" stroke-linecap="round" />
+            <circle cx="322" cy="112" r="10" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3.5" />
+            <circle cx="344" cy="86" r="6" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3" />
+            <circle cx="118" cy="128" r="8" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3.5" />
+            <ellipse cx="144" cy="186" rx="22" ry="11" transform="rotate(-24 144 186)" fill="#1698AF" stroke="#032B33" stroke-width="4.5" />
+            <path d="M214 134C224 102 256 96 266 112C274 125 256 144 234 150Z" fill="#1698AF" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <ellipse cx="204" cy="166" rx="64" ry="42" fill="#FF6B4A" stroke="#032B33" stroke-width="5" />
+            <path d="M168 158L192 140L224 144L238 166L218 188L182 186Z" fill="#F2FCF9" fill-opacity="0.28" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M192 140V125M224 144L238 134M168 158L142 158M238 166L267 166" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+            <ellipse cx="286" cy="158" rx="26" ry="20" fill="#F2FCF9" stroke="#032B33" stroke-width="4.5" />
+            <circle cx="295" cy="153" r="4.5" fill="#032B33" />
+            <circle cx="297" cy="151.5" r="1.5" fill="#FFFFFF" />
+            <path d="M286 167C293 171 301 170 306 165" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M204 190C214 222 246 232 258 218C268 206 250 186 226 182Z" fill="#1698AF" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <ellipse cx="122" cy="168" rx="18" ry="11" fill="#F2FCF9" stroke="#032B33" stroke-width="3.5" />
+            <path d="M104 168L92 158V178Z" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+            <circle cx="131" cy="166" r="2.5" fill="#032B33" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-fill" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38 L1440,70 L0,70 Z" />
+          <path class="wave-stroke" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38" fill="none" stroke-width="4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- THE PROBLEM (3 ICON CARDS) -->
+    <section class="section" id="the-problem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Understand the Stakes</span>
+          <h2>The Problem Below the Surface</h2>
+          <p>
+            Every year, huge volumes of waste reach our seas <span class="fact-tag">[fact + source]</span>. Here are three major threats our reefs and marine animals face right now.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <rect x="17" y="13" width="14" height="27" rx="4" fill="#F2FCF9" stroke="#032B33" stroke-width="3.5" />
+                <rect x="20" y="6" width="8" height="7" rx="2" fill="#FF6B4A" stroke="#032B33" stroke-width="3" />
+                <path d="M17 22H31M17 30H31" stroke="#0B7285" stroke-width="3" />
+                <path d="M8 38C13 35 17 39 22 38C27 37 31 35 40 38" stroke="#032B33" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Single-Use Plastic Litter</h3>
+            <p>
+              Bottles, takeaway boxes, and carrier bags dropped near roadside drains can be swept straight into waterways and out to sea. Marine animals often mistake drifting plastics for prey <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <path d="M14 40V25C14 20 10 18 10 14C10 10 14 9 16 12C17 8 22 8 22 14V24" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M26 40V22C26 16 30 12 34 12C38 12 38 17 34 20C39 20 40 25 35 28L34 40" fill="#FF8E72" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M8 40H40" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Fragile Coral Reefs</h3>
+            <p>
+              Tropical coral reefs act as nurseries for fish, crabs, and sea turtles, yet pollution, sediment runoff, and warming seas put reef ecosystems under severe stress <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <path d="M10 14L38 34M10 24L38 14M18 10L24 38M30 10L16 38" stroke="#032B33" stroke-width="3" stroke-linecap="round" />
+                <circle cx="24" cy="24" r="15" stroke="#0B7285" stroke-width="3.5" stroke-dasharray="5 4" />
+                <circle cx="34" cy="34" r="5" fill="#FF6B4A" stroke="#032B33" stroke-width="3" />
+              </svg>
+            </div>
+            <h3>Ghost Gear &amp; Micro-Waste</h3>
+            <p>
+              Lost fishing lines trap wildlife long after they are abandoned, while sunlit waves break larger litter into tiny microplastics that enter marine food webs <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+        </div>
+
+        <div class="action-banner">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#FF6B4A" stroke="#032B33" stroke-width="4" />
+            <path d="M20 33L28 41L45 23" stroke="#032B33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h3>How Students &amp; Families Can Help Today</h3>
+            <p style="margin:0;">Small daily habits multiply fast when your whole school or household joins in:</p>
+            <div class="action-pills">
+              <span class="action-pill">Bring a reusable bottle &amp; tote bag</span>
+              <span class="action-pill">Rinse recyclables before binning</span>
+              <span class="action-pill">Keep roadside drains litter-free</span>
+              <span class="action-pill">Join a weekend beach clean-up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY MINIGAME -->
+    <section class="section section-alt" id="minigame">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Play Minigame</span>
+          <h2>Reef Rush: Dodge the Trash!</h2>
+          <p>
+            Guide Splash the Hawksbill Turtle through a sunlit reef! Avoid drifting piles of rubbish and collect glowing sea-stars to boost your score.
+          </p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-hud">
+            <div class="hud-group" aria-live="polite">
+              <span class="hud-stat">Score: <strong id="scoreDisplay">0</strong></span>
+              <span class="hud-stat">Best: <strong id="bestDisplay">0</strong></span>
+              <span class="hud-stat">Lives: <strong id="livesDisplay" aria-label="3 lives remaining">&hearts;&hearts;&hearts;</strong></span>
+            </div>
+            <div class="hud-group">
+              <button type="button" class="hud-btn" id="pauseBtn" disabled>Pause</button>
+              <button type="button" class="hud-btn" id="soundBtn" aria-pressed="true">SFX: On</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="reefCanvas" width="880" height="440" aria-label="Reef Rush side-scrolling minigame canvas. Move the sea turtle up and down to avoid piles of trash."></canvas>
+
+            <div class="game-overlay" id="gameOverlay">
+              <div class="overlay-card">
+                <h3 id="overlayTitle">Ready to Swim?</h3>
+                <p id="overlayText">
+                  Use <strong>Up / Down</strong> arrow keys (or <strong>W / S</strong>) on a laptop, or press the <strong>Swim Up / Dive Down</strong> buttons or drag directly on the screen on a phone.
+                </p>
+                <button type="button" class="btn btn-coral" id="startGameBtn">Start Swimming</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-controls-bar">
+            <div class="touch-pad" role="group" aria-label="Touch steering controls">
+              <button type="button" class="touch-btn" id="btnUp">&uarr; Swim Up</button>
+              <button type="button" class="touch-btn" id="btnDown">&darr; Dive Down</button>
+            </div>
+            <div class="game-tip-box" id="gameTipBox" aria-live="polite">
+              Reef Tip: Watch out for floating plastic bags — sea turtles often mistake them for jellyfish!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WASTE TRACKER -->
+    <section class="section" id="waste-tracker">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Tool</span>
+          <h2>Waste Tracker: Where Does It End Up?</h2>
+          <p>
+            Pick an everyday item and choose where it gets dumped. See the journey it takes, its impact on marine life, and how to make an ocean-friendly swap.
+          </p>
+        </div>
+
+        <div class="tracker-layout">
+          <form class="tracker-panel" id="wasteForm" aria-label="Waste Tracker inputs">
+            <h3>1. Choose Your Waste &amp; Spot</h3>
+
+            <fieldset class="field-group">
+              <legend>What type of waste is it?</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-bottle" value="bottle" checked />
+                  <label class="choice-label" for="w-bottle">
+                    <span class="choice-emoji" aria-hidden="true">&#129524;</span>
+                    <span>Plastic Bottle</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-bag" value="bag" />
+                  <label class="choice-label" for="w-bag">
+                    <span class="choice-emoji" aria-hidden="true">&#128717;</span>
+                    <span>Plastic Bag</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-foam" value="foam" />
+                  <label class="choice-label" for="w-foam">
+                    <span class="choice-emoji" aria-hidden="true">&#129377;</span>
+                    <span>Foam Food Box</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-can" value="can" />
+                  <label class="choice-label" for="w-can">
+                    <span class="choice-emoji" aria-hidden="true">&#129387;</span>
+                    <span>Aluminium Can</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-food" value="food" />
+                  <label class="choice-label" for="w-food">
+                    <span class="choice-emoji" aria-hidden="true">&#127820;</span>
+                    <span>Food Scraps</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="wasteType" id="w-line" value="line" />
+                  <label class="choice-label" for="w-line">
+                    <span class="choice-emoji" aria-hidden="true">&#129693;</span>
+                    <span>Fishing Line</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Where did it get dumped or placed?</legend>
+              <div class="choice-grid">
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-drain" value="drain" checked />
+                  <label class="choice-label" for="p-drain">
+                    <span class="choice-emoji" aria-hidden="true">&#127754;</span>
+                    <span>Roadside Drain (Longkang)</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-beach" value="beach" />
+                  <label class="choice-label" for="p-beach">
+                    <span class="choice-emoji" aria-hidden="true">&#127958;</span>
+                    <span>Beach / Waterfront</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-general" value="general" />
+                  <label class="choice-label" for="p-general">
+                    <span class="choice-emoji" aria-hidden="true">&#128465;</span>
+                    <span>General Rubbish Bin</span>
+                  </label>
+                </div>
+                <div class="choice-option">
+                  <input type="radio" name="dumpPlace" id="p-recycle" value="recycle" />
+                  <label class="choice-label" for="p-recycle">
+                    <span class="choice-emoji" aria-hidden="true">&#9851;</span>
+                    <span>Blue Recycling Bin (Clean)</span>
+                  </label>
+                </div>
+                <div class="choice-option" style="grid-column: 1 / -1;">
+                  <input type="radio" name="dumpPlace" id="p-compost" value="compost" />
+                  <label class="choice-label" for="p-compost">
+                    <span class="choice-emoji" aria-hidden="true">&#127793;</span>
+                    <span>Compost / Food Waste Digester</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-coral" style="width: 100%;">Trace This Waste</button>
+          </form>
+
+          <div class="result-card" aria-live="polite" id="trackerResult">
+            <div class="result-top">
+              <h3 id="resHeadline">Plastic Bottle &rarr; Roadside Drain</h3>
+              <span class="risk-badge risk-high" id="resBadge">High Ocean Risk</span>
+            </div>
+            <div class="result-body">
+              <div class="journey-steps" id="resSteps"></div>
+
+              <div class="impact-box">
+                <h4>Environmental Impact</h4>
+                <p id="resImpact"></p>
+              </div>
+
+              <div class="impact-box consequences">
+                <h4>Consequences for Marine Life</h4>
+                <p id="resConsequences"></p>
+              </div>
+
+              <div class="impact-box swap">
+                <h4>Sub-Saviour Action</h4>
+                <p id="resSwap"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH CREDITS -->
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#1698AF" stroke="#032B33" stroke-width="4" />
+              <ellipse cx="31" cy="29" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+              <circle cx="46" cy="27" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+            </svg>
+            <span>Sub-Saviours</span>
+          </div>
+          <p style="margin:0; max-width: 38ch;">
+            A student-friendly learning site championing <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. Built for young ocean defenders and their families.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Credits &amp; Data Note</h3>
+          <p style="margin:0 0 0.6rem; font-size: 0.93rem;">
+            Created by the <strong>Sub-Saviours Student Team</strong> with clean 2D inline vector graphics, HTML5 Canvas, and Google Fonts (<em>Fredoka</em> &amp; <em>Plus Jakarta Sans</em>).
+          </p>
+          <p style="margin:0; font-size: 0.88rem; opacity: 0.92;">
+            Note: Replace each <strong>[fact + source]</strong> marker with verified statistics from official agencies (e.g. UN SDG 14, UNEP, or local conservation boards).
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sub-Saviours &bull; Youth Action for UN SDG 14</span>
+        <span>No personal data collected &bull; Ready for GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared JS (Dark Mode + Phone Menu) -->
+  <script src="script.js"></script>
+
+  <!-- Home Page Interactive Scripts (Minigame + Waste Tracker) -->
+  <script>
+    /* =========================================
+       MINIGAME: REEF RUSH (HTML5 CANVAS)
+    ========================================= */
+    (function setupGame() {
+      const canvas = document.getElementById('reefCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayText = document.getElementById('overlayText');
+      const startBtn = document.getElementById('startGameBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const scoreEl = document.getElementById('scoreDisplay');
+      const bestEl = document.getElementById('bestDisplay');
+      const livesEl = document.getElementById('livesDisplay');
+      const tipBox = document.getElementById('gameTipBox');
+      const btnUp = document.getElementById('btnUp');
+      const btnDown = document.getElementById('btnDown');
+
+      const W = canvas.width;
+      const H = canvas.height;
+
+      let audioCtx = null;
+      let soundOn = true;
+
+      function playTone(type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) {
+            const AudioCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtor) return;
+            audioCtx = new AudioCtor();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          const now = audioCtx.currentTime;
+
+          if (type === 'star') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          } else if (type === 'hit') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(85, now + 0.22);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          } else if (type === 'start') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, now);
+            osc.frequency.exponentialRampToValueAtTime(580, now + 0.15);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          }
+        } catch (_) {}
+      }
+
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'SFX: On' : 'SFX: Off';
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+      });
+
+      let bestScore = 0;
+      try {
+        bestScore = Number(localStorage.getItem('subSavioursBest')) || 0;
+      } catch (_) {}
+      bestEl.textContent = bestScore;
+
+      const gameTips = {
+        bag: 'Plastic bag alert! Turtles often mistake floating bags for jellyfish.',
+        bottle: 'Bottles washed down roadside drains end up drifting across coral reefs.',
+        net: 'Ghost fishing nets can tangle flippers and fins — always bin loose line safely.',
+        foam: 'Foam boxes crumble easily into tiny pellets that fish accidentally swallow.'
+      };
+
+      let state = 'idle';
+      let score = 0;
+      let lives = 3;
+      let speed = 4.2;
+      let frameCount = 0;
+      let invulnFrames = 0;
+      let shakeFrames = 0;
+      let animId = null;
+
+      const keys = { up: false, down: false };
+      let pointerY = null;
+
+      const player = { x: 135, y: H / 2, r: 26, vy: 0 };
+      let obstacles = [];
+      let collectibles = [];
+      let bubbles = [];
+      let reefOffset = 0;
+
+      for (let i = 0; i < 18; i++) {
+        bubbles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 3 + Math.random() * 6,
+          vy: 0.4 + Math.random() * 0.9,
+          vx: 0.4 + Math.random() * 0.6
+        });
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = Math.floor(score);
+        bestEl.textContent = Math.floor(bestScore);
+        livesEl.innerHTML = '&hearts;'.repeat(Math.max(0, lives)) + (lives < 3 ? '&#9825;'.repeat(3 - Math.max(0, lives)) : '');
+        livesEl.setAttribute('aria-label', `${lives} lives remaining`);
+      }
+
+      function resetGame() {
+        score = 0;
+        lives = 3;
+        speed = 4.3;
+        frameCount = 0;
+        invulnFrames = 0;
+        shakeFrames = 0;
+        player.y = H / 2;
+        player.vy = 0;
+        obstacles = [];
+        collectibles = [];
+        pointerY = null;
+        tipBox.textContent = 'Swim clear of drifting trash piles and grab glowing sea-stars (+25 pts)!';
+        updateHUD();
+      }
+
+      function startGame() {
+        resetGame();
+        state = 'playing';
+        overlay.classList.add('hidden');
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = 'Pause';
+        playTone('start');
+        if (animId) cancelAnimationFrame(animId);
+        loop();
+      }
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused';
+          pauseBtn.textContent = 'Resume';
+          overlayTitle.textContent = 'Game Paused';
+          overlayText.textContent = 'Take a breather! Click Resume whenever you are ready to keep swimming.';
+          startBtn.textContent = 'Resume Swimming';
+          overlay.classList.remove('hidden');
+        } else if (state === 'paused') {
+          state = 'playing';
+          pauseBtn.textContent = 'Pause';
+          overlay.classList.add('hidden');
+          loop();
+        }
+      }
+
+      function endGame() {
+        state = 'gameover';
+        pauseBtn.disabled = true;
+        if (score > bestScore) {
+          bestScore = Math.floor(score);
+          try {
+            localStorage.setItem('subSavioursBest', String(bestScore));
+          } catch (_) {}
+        }
+        updateHUD();
+        overlayTitle.textContent = 'Reef Run Complete!';
+        overlayText.innerHTML = `You scored <strong>${Math.floor(score)}</strong> points helping Splash dodge marine litter! Try the <strong>Waste Tracker</strong> below to see how we can stop trash reaching the reef.`;
+        startBtn.textContent = 'Swim Again';
+        overlay.classList.remove('hidden');
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (state === 'paused') togglePause();
+        else startGame();
+      });
+
+      pauseBtn.addEventListener('click', togglePause);
+
+      window.addEventListener('keydown', (e) => {
+        if (state !== 'playing') return;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          e.preventDefault();
+          keys.up = true;
+        }
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          keys.down = true;
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
+      });
+
+      function bindHold(button, dir) {
+        const start = (e) => {
+          e.preventDefault();
+          keys[dir] = true;
+          button.classList.add('pressed');
+        };
+        const stop = () => {
+          keys[dir] = false;
+          button.classList.remove('pressed');
+        };
+        button.addEventListener('pointerdown', start);
+        button.addEventListener('pointerup', stop);
+        button.addEventListener('pointerleave', stop);
+        button.addEventListener('pointercancel', stop);
+      }
+      bindHold(btnUp, 'up');
+      bindHold(btnDown, 'down');
+
+      function mapCanvasY(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return ((clientY - rect.top) / rect.height) * H;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state !== 'playing') return;
+        pointerY = mapCanvasY(e.clientY);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (state !== 'playing' || pointerY === null) return;
+        pointerY = mapCanvasY(e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        pointerY = null;
+      });
+
+      function spawnObstacle() {
+        const types = ['bottle', 'bag', 'net', 'foam'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const radius = type === 'net' ? 34 : 28;
+        const y = 55 + Math.random() * (H - 135);
+        obstacles.push({
+          x: W + 60,
+          y,
+          r: radius,
+          type,
+          bobPhase: Math.random() * Math.PI * 2,
+          speedMult: 0.9 + Math.random() * 0.35
+        });
+      }
+
+      function spawnStar() {
+        collectibles.push({
+          x: W + 40,
+          y: 65 + Math.random() * (H - 150),
+          r: 17,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function drawBackground() {
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#1698AF');
+        grad.addColorStop(0.55, '#0B7285');
+        grad.addColorStop(1, '#064E5B');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(242, 252, 249, 0.09)';
+        for (let i = 0; i < 4; i++) {
+          const sx = ((i * 260 - (reefOffset * 0.25)) % (W + 240)) - 80;
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx + 95, 0);
+          ctx.lineTo(sx - 35, H);
+          ctx.lineTo(sx - 120, H);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        bubbles.forEach((b) => {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(242, 252, 249, 0.35)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(3, 43, 51, 0.45)';
+          ctx.stroke();
+        });
+
+        const step = 180;
+        const offset = reefOffset % step;
+        ctx.fillStyle = '#032B33';
+        ctx.fillRect(0, H - 34, W, 34);
+
+        for (let x = -step; x < W + step; x += step) {
+          const rx = x - offset;
+          ctx.beginPath();
+          ctx.ellipse(rx + 90, H - 22, 110, 22, 0, Math.PI, 0);
+          ctx.fillStyle = '#064E5B';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#032B33';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(rx + 40, H - 28);
+          ctx.quadraticCurveTo(rx + 36, H - 64, rx + 52, H - 60);
+          ctx.quadraticCurveTo(rx + 60, H - 56, rx + 56, H - 42);
+          ctx.quadraticCurveTo(rx + 70, H - 56, rx + 74, H - 40);
+          ctx.lineTo(rx + 66, H - 28);
+          ctx.closePath();
+          ctx.fillStyle = '#FF6B4A';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#032B33';
+          ctx.stroke();
+        }
+      }
+
+      function drawTurtle(x, y) {
+        if (invulnFrames > 0 && Math.floor(invulnFrames / 5) % 2 === 0) return;
+
+        ctx.save();
+        ctx.translate(x, y);
+        const tilt = Math.max(-0.28, Math.min(0.28, player.vy * 0.045));
+        ctx.rotate(tilt);
+
+        const flap = Math.sin(frameCount * 0.22) * 0.22;
+
+        ctx.save();
+        ctx.translate(-26, 8);
+        ctx.rotate(-0.3 - flap);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(4, -14);
+        ctx.rotate(-0.5 + flap);
+        ctx.beginPath();
+        ctx.ellipse(8, -8, 16, 7, -0.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 28, 19, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF6B4A';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-12, -5);
+        ctx.lineTo(0, -11);
+        ctx.lineTo(12, -5);
+        ctx.lineTo(10, 8);
+        ctx.lineTo(-10, 8);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(242, 252, 249, 0.35)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(32, -3, 13, 10, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#F2FCF9';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(37, -5, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#032B33';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(36, 1, 5, 0.2, Math.PI * 0.75);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(4, 14);
+        ctx.rotate(0.45 - flap);
+        ctx.beginPath();
+        ctx.ellipse(8, 6, 15, 7, 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawObstacle(o) {
+        ctx.save();
+        ctx.translate(o.x, o.y);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+
+        if (o.type === 'bottle') {
+          ctx.rotate(-0.25);
+          ctx.fillStyle = '#D8F3EC';
+          ctx.beginPath();
+          ctx.roundRect(-22, -12, 34, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#FF6B4A';
+          ctx.beginPath();
+          ctx.roundRect(12, -6, 10, 10, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.rotate(0.55);
+          ctx.fillStyle = '#F2FCF9';
+          ctx.beginPath();
+          ctx.roundRect(-14, -22, 28, 16, 5);
+          ctx.fill();
+          ctx.stroke();
+        } else if (o.type === 'bag') {
+          ctx.fillStyle = 'rgba(242, 252, 249, 0.9)';
+          ctx.beginPath();
+          ctx.moveTo(-20, -18);
+          ctx.quadraticCurveTo(0, -28, 20, -16);
+          ctx.lineTo(24, 16);
+          ctx.quadraticCurveTo(8, 8, 0, 20);
+          ctx.quadraticCurveTo(-12, 10, -24, 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-8, -18, 6, Math.PI, 0);
+          ctx.arc(8, -18, 6, Math.PI, 0);
+          ctx.stroke();
+        } else if (o.type === 'net') {
+          ctx.fillStyle = '#032B33';
+          ctx.globalAlpha = 0.25;
+          ctx.beginPath();
+          ctx.arc(0, 0, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#032B33';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let i = -20; i <= 20; i += 10) {
+            ctx.moveTo(i, -24);
+            ctx.lineTo(i + 6, 24);
+            ctx.moveTo(-24, i);
+            ctx.lineTo(24, i - 5);
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 28, 0, Math.PI * 2);
+          ctx.strokeStyle = '#FF6B4A';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+        } else {
+          ctx.rotate(0.15);
+          ctx.fillStyle = '#F2FCF9';
+          ctx.beginPath();
+          ctx.roundRect(-24, -14, 44, 24, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-24, -2);
+          ctx.lineTo(20, -2);
+          ctx.stroke();
+          ctx.fillStyle = '#FFE4DC';
+          ctx.beginPath();
+          ctx.roundRect(-14, -24, 30, 14, 4);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawStar(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(frameCount * 0.04 + c.phase);
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const innerAngle = outerAngle + Math.PI / 5;
+          const ox = Math.cos(outerAngle) * c.r;
+          const oy = Math.sin(outerAngle) * c.r;
+          const ix = Math.cos(innerAngle) * (c.r * 0.48);
+          const iy = Math.sin(innerAngle) * (c.r * 0.48);
+          if (i === 0) ctx.moveTo(ox, oy);
+          else ctx.lineTo(ox, oy);
+          ctx.lineTo(ix, iy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#F2FCF9';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF6B4A';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function update() {
+        frameCount++;
+        reefOffset += speed;
+        score += 0.14;
+        speed = Math.min(8.5, 4.3 + score * 0.004);
+
+        if (invulnFrames > 0) invulnFrames--;
+        if (shakeFrames > 0) shakeFrames--;
+
+        const accel = 0.85;
+        if (keys.up) player.vy -= accel;
+        if (keys.down) player.vy += accel;
+
+        if (pointerY !== null) {
+          const diff = pointerY - player.y;
+          player.vy += Math.max(-1.4, Math.min(1.4, diff * 0.08));
+        }
+
+        player.vy *= 0.86;
+        player.y += player.vy;
+        player.y = Math.max(40, Math.min(H - 68, player.y));
+
+        bubbles.forEach((b) => {
+          b.y -= b.vy;
+          b.x -= b.vx;
+          if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
+          if (b.x < -10) { b.x = W + 10; }
+        });
+
+        const spawnInterval = Math.max(46, Math.floor(86 - score * 0.05));
+        if (frameCount % spawnInterval === 0) spawnObstacle();
+        if (frameCount % 145 === 0) spawnStar();
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.x -= speed * o.speedMult;
+          o.y += Math.sin(frameCount * 0.06 + o.bobPhase) * 0.7;
+
+          const dist = Math.hypot(o.x - player.x, o.y - player.y);
+          if (dist < o.r + player.r - 8 && invulnFrames === 0) {
+            lives--;
+            invulnFrames = 80;
+            shakeFrames = 14;
+            playTone('hit');
+            tipBox.textContent = gameTips[o.type];
+            obstacles.splice(i, 1);
+            updateHUD();
+            if (lives <= 0) {
+              endGame();
+              return;
+            }
+            continue;
+          }
+          if (o.x < -70) obstacles.splice(i, 1);
+        }
+
+        for (let i = collectibles.length - 1; i >= 0; i--) {
+          const c = collectibles[i];
+          c.x -= speed * 0.95;
+          const dist = Math.hypot(c.x - player.x, c.y - player.y);
+          if (dist < c.r + player.r) {
+            score += 25;
+            playTone('star');
+            tipBox.textContent = 'Nice swim! +25 bonus points for keeping the reef vibrant!';
+            collectibles.splice(i, 1);
+            continue;
+          }
+          if (c.x < -40) collectibles.splice(i, 1);
+        }
+
+        if (frameCount % 6 === 0) updateHUD();
+      }
+
+      function render() {
+        ctx.save();
+        if (shakeFrames > 0) {
+          ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+        }
+        drawBackground();
+        collectibles.forEach(drawStar);
+        obstacles.forEach(drawObstacle);
+        drawTurtle(player.x, player.y);
+        ctx.restore();
+      }
+
+      function loop() {
+        if (state !== 'playing') return;
+        update();
+        render();
+        if (state === 'playing') {
+          animId = requestAnimationFrame(loop);
+        }
+      }
+
+      render();
+    })();
+
+    /* =========================================
+       WASTE TRACKER LOGIC
+    ========================================= */
+    (function setupWasteTracker() {
+      const form = document.getElementById('wasteForm');
+      if (!form) return;
+      const resHeadline = document.getElementById('resHeadline');
+      const resBadge = document.getElementById('resBadge');
+      const resSteps = document.getElementById('resSteps');
+      const resImpact = document.getElementById('resImpact');
+      const resConsequences = document.getElementById('resConsequences');
+      const resSwap = document.getElementById('resSwap');
+
+      const itemMeta = {
+        bottle: {
+          name: 'Plastic Bottle',
+          recyclable: true,
+          compostable: false,
+          marineHarm: 'Breaks down into microplastics under sunlight and wave action [fact + source]. Small fragments can be swallowed by filter-feeding fish and reef organisms.',
+          swap: 'Carry a reusable metal or BPA-free bottle. If you buy a drink bottle, empty, rinse, and place it in a clean blue recycling bin.'
+        },
+        bag: {
+          name: 'Plastic Bag',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Drifts effortlessly in ocean currents and closely resembles jellyfish — a favourite meal of sea turtles [fact + source]. Swallowing bags blocks their digestive tracts.',
+          swap: 'Pack a foldable cloth tote bag in your school bag or family car so you can refuse single-use carrier bags.'
+        },
+        foam: {
+          name: 'Foam Food Box',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Snaps into hundreds of tiny white beads that float on the surface. Seabirds and young reef fish mistake these foam pellets for fish eggs [fact + source].',
+          swap: 'Bring your own reusable takeaway container when ordering dabao (takeaway) food with your family.'
+        },
+        can: {
+          name: 'Aluminium Can',
+          recyclable: true,
+          compostable: false,
+          marineHarm: 'Sinks onto coral reefs and seagrass beds, where jagged edges can injure bottom-dwelling creatures while slowly corroding [fact + source].',
+          swap: 'Aluminium is infinitely recyclable! Empty and rinse your can, then place it into a blue recycling bin.'
+        },
+        food: {
+          name: 'Food Scraps',
+          recyclable: false,
+          compostable: true,
+          marineHarm: 'Rotting food washed into coastal waters adds excess nutrients, which can fuel harmful algae blooms that reduce oxygen for fish and corals [fact + source].',
+          swap: 'Order only what you can finish, save leftovers for the next meal, or use a school or home compost bin.'
+        },
+        line: {
+          name: 'Fishing Line',
+          recyclable: false,
+          compostable: false,
+          marineHarm: 'Nearly invisible underwater and extremely strong, discarded line wraps around turtle flippers, coral branches, and seabird legs [fact + source].',
+          swap: 'Always spool up spare fishing line, cut tangled scraps into short pieces before binning securely, or use dedicated fishing-line recycling drop-offs.'
+        }
+      };
+
+      const placeMeta = {
+        drain: { name: 'Roadside Drain (Longkang)' },
+        beach: { name: 'Beach / Waterfront' },
+        general: { name: 'General Rubbish Bin' },
+        recycle: { name: 'Blue Recycling Bin (Clean)' },
+        compost: { name: 'Compost / Food Digester' }
+      };
+
+      function formatFacts(text) {
+        return text.replace(/\[fact \+ source\]/g, '<span class="fact-tag">[fact + source]</span>');
+      }
+
+      function evaluateWaste(typeKey, placeKey) {
+        const item = itemMeta[typeKey];
+
+        if (placeKey === 'drain') {
+          return {
+            riskClass: 'risk-high',
+            riskLabel: 'High Ocean Risk',
+            steps: [
+              { title: 'Roadside Drain', text: `Your ${item.name.toLowerCase()} drops into the storm drain system.` },
+              { title: 'Canals & Rivers', text: 'Rainwater flushes litter rapidly through drains toward coastal outlets.' },
+              { title: 'Open Sea & Reefs', text: 'Uncaptured waste washes directly into marine habitats.' }
+            ],
+            impact: 'Stormwater drains are built to carry rainwater, not rubbish. Items dumped here bypass proper waste treatment and persist in waterways for long periods [fact + source].',
+            consequences: item.marineHarm,
+            swap: item.swap
+          };
+        }
+
+        if (placeKey === 'beach') {
+          return {
+            riskClass: 'risk-high',
+            riskLabel: 'High Ocean Risk',
+            steps: [
+              { title: 'Shoreline', text: `Your ${item.name.toLowerCase()} sits exposed to coastal wind and waves.` },
+              { title: 'Incoming Tide', text: 'The next high tide or gust pulls the item straight into shallow coastal waters.' },
+              { title: 'Marine Habitat', text: 'It drifts into reefs, mangroves, or open ocean gyres.' }
+            ],
+            impact: 'Coastal litter enters marine ecosystems almost immediately and contributes to debris accumulating along shorelines and seabeds [fact + source].',
+            consequences: item.marineHarm,
+            swap: `Take everything you bring to the beach back home with you, and pick up stray litter safely with tongs. ${item.swap}`
+          };
+        }
+
+        if (placeKey === 'general') {
+          return {
+            riskClass: 'risk-medium',
+            riskLabel: 'Contained, But Wasteful',
+            steps: [
+              { title: 'General Bin', text: `Your ${item.name.toLowerCase()} is collected by municipal waste trucks.` },
+              { title: 'Treatment Plant', text: 'Mixed rubbish is sorted or processed through waste-to-energy incineration or landfilling.' },
+              { title: 'Landfill Space', text: 'Ash or buried waste takes up finite landfill capacity instead of being reused.' }
+            ],
+            impact: `Binning properly keeps the ${item.name.toLowerCase()} out of the ocean, which is much better than littering! However, valuable materials are lost and landfill space is limited [fact + source].`,
+            consequences: item.recyclable || item.compostable
+              ? 'No direct marine litter here, though producing brand-new materials from scratch uses extra energy and increases carbon emissions that warm our oceans [fact + source].'
+              : 'Keeping non-recyclable waste inside a covered bin stops wind and rain from carrying it to the coast, protecting nearby marine wildlife.',
+            swap: item.swap
+          };
+        }
+
+        if (placeKey === 'recycle') {
+          if (item.recyclable) {
+            return {
+              riskClass: 'risk-low',
+              riskLabel: 'Ocean-Friendly Choice!',
+              steps: [
+                { title: 'Blue Recycling Bin', text: `Your clean ${item.name.toLowerCase()} stays dry and uncontaminated.` },
+                { title: 'Sorting Facility', text: 'Materials recovery machines separate it cleanly by type.' },
+                { title: 'Second Life', text: 'It is remade into new products instead of polluting rivers or reefs.' }
+              ],
+              impact: `Great job! Recycling clean ${item.name.toLowerCase()}s cuts down raw material extraction and saves energy compared with making virgin products [fact + source].`,
+              consequences: 'Lower manufacturing emissions help slow ocean warming and acidification, keeping coral reefs healthier for marine life [fact + source].',
+              swap: 'Keep it up! Always check that items are empty, rinsed, and dry — and remind family members to reuse before recycling.'
+            };
+          }
+
+          return {
+            riskClass: 'risk-medium',
+            riskLabel: 'Recycling Contamination!',
+            steps: [
+              { title: 'Blue Recycling Bin', text: `A ${item.name.toLowerCase()} does not belong in standard kerbside recycling.` },
+              { title: 'Batch Contamination', text: 'Non-recyclables or food residue can jam sorters or spoil clean paper and plastics.' },
+              { title: 'Diverted to Incineration', text: 'Contaminated recycling loads often end up rejected and treated as general waste [fact + source].' }
+            ],
+            impact: 'Even with good intentions, "wish-cycling" reduces overall recycling rates and wastes recovery effort [fact + source].',
+            consequences: 'When recyclable loads are rejected, more virgin plastics and metals must be produced, increasing climate pressure on ocean ecosystems.',
+            swap: item.swap
+          };
+        }
+
+        if (item.compostable) {
+          return {
+            riskClass: 'risk-low',
+            riskLabel: 'Ocean-Friendly Choice!',
+            steps: [
+              { title: 'Compost / Digester', text: 'Your food scraps are separated from plastics and general waste.' },
+              { title: 'Natural Breakdown', text: 'Microbes break down organic matter safely without polluting drains.' },
+              { title: 'Rich Soil Nutrients', text: 'Finished compost feeds gardens and trees instead of filling landfills.' }
+            ],
+            impact: 'Composting keeps organic waste out of landfills and waterways, cutting greenhouse gas emissions [fact + source].',
+            consequences: 'Cleaner runoff and fewer greenhouse gases mean cooler, clearer coastal waters where coral reefs and seagrass can thrive.',
+            swap: 'Awesome habit! Pair composting with planning family meals carefully so even less food goes uneaten.'
+          };
+        }
+
+        return {
+          riskClass: 'risk-medium',
+          riskLabel: 'Wrong Bin — Does Not Compost',
+          steps: [
+            { title: 'Compost Bin', text: `A ${item.name.toLowerCase()} cannot break down naturally in compost.` },
+            { title: 'Soil Pollution', text: 'Synthetic fragments or metal pieces contaminate the finished compost.' },
+            { title: 'Runoff Risk', text: 'Tiny particles spread onto gardens can wash into drains during heavy rain.' }
+          ],
+          impact: 'Non-organic materials persist in soil for very long periods and reduce compost quality [fact + source].',
+          consequences: 'If fragmented plastics wash from soil into nearby storm drains, they can eventually reach coastal waters and harm small marine feeders.',
+          swap: item.swap
+        };
+      }
+
+      function renderResult() {
+        const wasteType = form.elements.wasteType.value;
+        const dumpPlace = form.elements.dumpPlace.value;
+        const data = evaluateWaste(wasteType, dumpPlace);
+
+        resHeadline.textContent = `${itemMeta[wasteType].name} → ${placeMeta[dumpPlace].name}`;
+        resBadge.className = `risk-badge ${data.riskClass}`;
+        resBadge.textContent = data.riskLabel;
+
+        resSteps.innerHTML = data.steps.map((step, idx) => `
+          <div class="journey-step">
+            <span class="step-num">${idx + 1}</span>
+            <h4>${step.title}</h4>
+            <p>${step.text}</p>
+          </div>
+        `).join('');
+
+        resImpact.innerHTML = formatFacts(data.impact);
+        resConsequences.innerHTML = formatFacts(data.consequences);
+        resSwap.innerHTML = formatFacts(data.swap);
+      }
+
+      form.addEventListener('change', renderResult);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderResult();
+        document.getElementById('trackerResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      renderResult();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Tracker | Sub-Saviours (UN SDG 14)</title>
+  <meta name="description" content="Trace where everyday waste ends up and learn how to protect marine life with Sub-Saviours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- STICKY HEADER & NAV -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sub-Saviours Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0B7285" stroke="#032B33" stroke-width="4" />
+          <path d="M12 38C18 33 24 33 30 38C36 43 44 43 52 37" stroke="#F2FCF9" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="31" cy="27" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+          <circle cx="46" cy="25" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+          <circle cx="47.5" cy="24" r="1.5" fill="#032B33" />
+          <path d="M23 34L17 40M36 35L39 42" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span>Sub-Saviours</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html" class="active" aria-current="page">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          &#9790; Dark
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- PAGE BANNER -->
+    <section class="hero hero-compact">
+      <div class="sunbeams" aria-hidden="true"></div>
+      <div class="container hero-banner-inner">
+        <div class="sdg-pill">
+          <span class="sdg-dot" aria-hidden="true"></span>
+          <span>Sub-Saviours &bull; UN SDG 14</span>
+        </div>
+        <h1>Waste Tracker</h1>
+        <p class="hero-sub">
+          See where everyday rubbish travels once it leaves your hands and how smarter disposal keeps our reefs clean.
+        </p>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-fill" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38 L1440,70 L0,70 Z" />
+          <path class="wave-stroke" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38" fill="none" stroke-width="4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- EMPTY CONTENT AREA -->
+    <section class="section empty-page-body" aria-label="Waste Tracker content"></section>
+  </main>
+
+  <!-- FOOTER WITH CREDITS -->
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#1698AF" stroke="#032B33" stroke-width="4" />
+              <ellipse cx="31" cy="29" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+              <circle cx="46" cy="27" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+            </svg>
+            <span>Sub-Saviours</span>
+          </div>
+          <p style="margin:0; max-width: 38ch;">
+            A student-friendly learning site championing <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. Built for young ocean defenders and their families.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Credits &amp; Data Note</h3>
+          <p style="margin:0 0 0.6rem; font-size: 0.93rem;">
+            Created by the <strong>Sub-Saviours Student Team</strong> with clean 2D inline vector graphics, HTML5 Canvas, and Google Fonts (<em>Fredoka</em> &amp; <em>Plus Jakarta Sans</em>).
+          </p>
+          <p style="margin:0; font-size: 0.88rem; opacity: 0.92;">
+            Note: Replace each <strong>[fact + source]</strong> marker with verified statistics from official agencies (e.g. UN SDG 14, UNEP, or local conservation boards).
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sub-Saviours &bull; Youth Action for UN SDG 14</span>
+        <span>No personal data collected &bull; Ready for GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

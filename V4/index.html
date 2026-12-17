@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sub-Saviours | Help Life Below Water (UN SDG 14)</title>
+  <meta name="description" content="Sub-Saviours: an interactive guide for students aged 11–14 and their families to protect marine life under UN SDG 14." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- STICKY HEADER & NAV -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sub-Saviours Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0B7285" stroke="#032B33" stroke-width="4" />
+          <path d="M12 38C18 33 24 33 30 38C36 43 44 43 52 37" stroke="#F2FCF9" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="31" cy="27" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+          <circle cx="46" cy="25" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+          <circle cx="47.5" cy="24" r="1.5" fill="#032B33" />
+          <path d="M23 34L17 40M36 35L39 42" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span>Sub-Saviours</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          &#9790; Dark
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="top">
+      <div class="sunbeams" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="sdg-pill">
+            <span class="sdg-dot" aria-hidden="true"></span>
+            <span>UN SDG 14 &bull; Life Below Water</span>
+          </div>
+          <h1>Become a Sub-Saviour for Our Reefs.</h1>
+          <p class="hero-sub">
+            Our oceans keep the planet breathing and shelter vibrant marine life. Discover how everyday choices by students and families can turn the tide on ocean pollution.
+          </p>
+          <div class="hero-actions">
+            <a href="#the-problem" class="btn btn-coral">
+              <span>Dive Down</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="#032B33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="play.html" class="btn btn-seafoam">Play Reef Run</a>
+          </div>
+        </div>
+
+        <!-- Clean 2D Vector Sunlit Reef Illustration -->
+        <div class="hero-art">
+          <svg viewBox="0 0 420 340" fill="none" role="img" aria-label="2D vector illustration of a friendly sea turtle swimming over sunlit coral reefs">
+            <circle cx="215" cy="168" r="138" fill="#064E5B" stroke="#032B33" stroke-width="5" />
+            <path d="M108 82L205 32L272 288L142 295Z" fill="#F2FCF9" fill-opacity="0.12" />
+            <path d="M108 264C108 230 120 210 132 210C140 210 144 222 140 236C149 224 162 224 164 238C166 250 156 266 154 278H116Z" fill="#FF6B4A" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M275 280C272 252 284 228 298 228C308 228 310 242 304 252C314 242 328 245 328 259C328 270 318 278 312 284H275Z" fill="#FF8E72" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M180 296C174 272 190 256 184 234" stroke="#F2FCF9" stroke-width="7" stroke-linecap="round" />
+            <path d="M180 296C174 272 190 256 184 234" stroke="#1698AF" stroke-width="3" stroke-linecap="round" />
+            <circle cx="322" cy="112" r="10" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3.5" />
+            <circle cx="344" cy="86" r="6" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3" />
+            <circle cx="118" cy="128" r="8" fill="#F2FCF9" fill-opacity="0.85" stroke="#032B33" stroke-width="3.5" />
+            <ellipse cx="144" cy="186" rx="22" ry="11" transform="rotate(-24 144 186)" fill="#1698AF" stroke="#032B33" stroke-width="4.5" />
+            <path d="M214 134C224 102 256 96 266 112C274 125 256 144 234 150Z" fill="#1698AF" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <ellipse cx="204" cy="166" rx="64" ry="42" fill="#FF6B4A" stroke="#032B33" stroke-width="5" />
+            <path d="M168 158L192 140L224 144L238 166L218 188L182 186Z" fill="#F2FCF9" fill-opacity="0.28" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M192 140V125M224 144L238 134M168 158L142 158M238 166L267 166" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+            <ellipse cx="286" cy="158" rx="26" ry="20" fill="#F2FCF9" stroke="#032B33" stroke-width="4.5" />
+            <circle cx="295" cy="153" r="4.5" fill="#032B33" />
+            <circle cx="297" cy="151.5" r="1.5" fill="#FFFFFF" />
+            <path d="M286 167C293 171 301 170 306 165" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M204 190C214 222 246 232 258 218C268 206 250 186 226 182Z" fill="#1698AF" stroke="#032B33" stroke-width="4.5" stroke-linejoin="round" />
+            <ellipse cx="122" cy="168" rx="18" ry="11" fill="#F2FCF9" stroke="#032B33" stroke-width="3.5" />
+            <path d="M104 168L92 158V178Z" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+            <circle cx="131" cy="166" r="2.5" fill="#032B33" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-fill" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38 L1440,70 L0,70 Z" />
+          <path class="wave-stroke" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38" fill="none" stroke-width="4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- THE PROBLEM (3 ICON CARDS) -->
+    <section class="section" id="the-problem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Understand the Stakes</span>
+          <h2>The Problem Below the Surface</h2>
+          <p>
+            Every year, huge volumes of waste reach our seas <span class="fact-tag">[fact + source]</span>. Here are three major threats our reefs and marine animals face right now.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <rect x="17" y="13" width="14" height="27" rx="4" fill="#F2FCF9" stroke="#032B33" stroke-width="3.5" />
+                <rect x="20" y="6" width="8" height="7" rx="2" fill="#FF6B4A" stroke="#032B33" stroke-width="3" />
+                <path d="M17 22H31M17 30H31" stroke="#0B7285" stroke-width="3" />
+                <path d="M8 38C13 35 17 39 22 38C27 37 31 35 40 38" stroke="#032B33" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Single-Use Plastic Litter</h3>
+            <p>
+              Bottles, takeaway boxes, and carrier bags dropped near roadside drains can be swept straight into waterways and out to sea. Marine animals often mistake drifting plastics for prey <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <path d="M14 40V25C14 20 10 18 10 14C10 10 14 9 16 12C17 8 22 8 22 14V24" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M26 40V22C26 16 30 12 34 12C38 12 38 17 34 20C39 20 40 25 35 28L34 40" fill="#FF8E72" stroke="#032B33" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M8 40H40" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Fragile Coral Reefs</h3>
+            <p>
+              Tropical coral reefs act as nurseries for fish, crabs, and sea turtles, yet pollution, sediment runoff, and warming seas put reef ecosystems under severe stress <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+
+          <article class="problem-card">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <path d="M10 14L38 34M10 24L38 14M18 10L24 38M30 10L16 38" stroke="#032B33" stroke-width="3" stroke-linecap="round" />
+                <circle cx="24" cy="24" r="15" stroke="#0B7285" stroke-width="3.5" stroke-dasharray="5 4" />
+                <circle cx="34" cy="34" r="5" fill="#FF6B4A" stroke="#032B33" stroke-width="3" />
+              </svg>
+            </div>
+            <h3>Ghost Gear &amp; Micro-Waste</h3>
+            <p>
+              Lost fishing lines trap wildlife long after they are abandoned, while sunlit waves break larger litter into tiny microplastics that enter marine food webs <span class="fact-tag">[fact + source]</span>.
+            </p>
+          </article>
+        </div>
+
+        <div class="action-banner">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#FF6B4A" stroke="#032B33" stroke-width="4" />
+            <path d="M20 33L28 41L45 23" stroke="#032B33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h3>How Students &amp; Families Can Help Today</h3>
+            <p style="margin:0;">Small daily habits multiply fast when your whole school or household joins in — see more local guides on our <a href="about.html" style="color: #FF6B4A; font-weight: 800;">About page</a>:</p>
+            <div class="action-pills">
+              <span class="action-pill">Bring a reusable bottle &amp; tote bag</span>
+              <span class="action-pill">Rinse recyclables before binning</span>
+              <span class="action-pill">Keep roadside drains litter-free</span>
+              <span class="action-pill">Join a weekend beach clean-up</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW CARDS FOR PLAY & TRACKER -->
+    <section class="section section-alt" id="explore-tools">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Missions</span>
+          <h2>Play, Trace, and Protect the Reef</h2>
+          <p>
+            Jump into our two hands-on ocean missions to experience what marine animals face and discover how your daily bin choices help.
+          </p>
+        </div>
+
+        <div class="preview-grid">
+          <article class="preview-card">
+            <div class="preview-card-top">
+              <div class="card-icon-wrap" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                  <ellipse cx="22" cy="25" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+                  <circle cx="37" cy="23" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+                  <circle cx="38.5" cy="22" r="1.5" fill="#032B33" />
+                  <path d="M16 16L22 10M18 34L24 39M10 27L6 31" stroke="#0B7285" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="preview-badge">Minigame</span>
+            </div>
+            <h3>Reef Run: Dodge the Trash!</h3>
+            <p>
+              Steer Splash the Hawksbill Turtle across a sunlit reef. Dodge drifting bottles, plastic bags, and ghost nets while collecting sea-stars to beat your top score.
+            </p>
+            <div class="preview-tags">
+              <span class="preview-tag">Keyboard &amp; Touch</span>
+              <span class="preview-tag">3 Lives &amp; Reef Tips</span>
+            </div>
+            <div class="preview-card-footer">
+              <a href="play.html" class="btn btn-coral">Play Reef Run &rarr;</a>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-card-top">
+              <div class="card-icon-wrap" style="background: var(--coral-soft);" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="16" fill="#F2FCF9" stroke="#032B33" stroke-width="3.5" />
+                  <path d="M15 26C19 22 23 28 27 24C30 21 32 22 34 24" stroke="#0B7285" stroke-width="3.5" stroke-linecap="round" />
+                  <circle cx="24" cy="16" r="4" fill="#FF6B4A" stroke="#032B33" stroke-width="3" />
+                  <path d="M24 20V32" stroke="#032B33" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="preview-badge">Interactive Tool</span>
+            </div>
+            <h3>Waste Tracker: Where Does It End Up?</h3>
+            <p>
+              Pick an everyday item and choose where it gets dumped. Follow its three-step journey, see its impact on coastal ecosystems, and learn an easy ocean-friendly swap.
+            </p>
+            <div class="preview-tags">
+              <span class="preview-tag">6 Waste Types</span>
+              <span class="preview-tag">5 Disposal Spots</span>
+            </div>
+            <div class="preview-card-footer">
+              <a href="tracker.html" class="btn btn-coral">Open Waste Tracker &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH CREDITS -->
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#1698AF" stroke="#032B33" stroke-width="4" />
+              <ellipse cx="31" cy="29" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+              <circle cx="46" cy="27" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+            </svg>
+            <span>Sub-Saviours</span>
+          </div>
+          <p style="margin:0; max-width: 38ch;">
+            A student-friendly learning site championing <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. Built for young ocean defenders and their families.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Credits &amp; Data Note</h3>
+          <p style="margin:0 0 0.6rem; font-size: 0.93rem;">
+            Created by the <strong>Sub-Saviours Student Team</strong> with clean 2D inline vector graphics, HTML5 Canvas, and Google Fonts (<em>Fredoka</em> &amp; <em>Plus Jakarta Sans</em>).
+          </p>
+          <p style="margin:0; font-size: 0.88rem; opacity: 0.92;">
+            Note: Replace each <strong>[fact + source]</strong> marker with verified statistics from official agencies (e.g. UN SDG 14, UNEP, or local conservation boards).
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sub-Saviours &bull; Youth Action for UN SDG 14</span>
+        <span>No personal data collected &bull; Ready for GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
