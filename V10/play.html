@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reef Run | Sub-Saviours (UN SDG 14)</title>
+  <meta name="description" content="Play Reef Run on Sub-Saviours and help marine life dodge drifting ocean pollution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('subSavioursTheme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- STICKY HEADER & NAV -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" aria-label="Sub-Saviours Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0B7285" stroke="#032B33" stroke-width="4" />
+          <path d="M12 38C18 33 24 33 30 38C36 43 44 43 52 37" stroke="#F2FCF9" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="31" cy="27" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+          <circle cx="46" cy="25" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+          <circle cx="47.5" cy="24" r="1.5" fill="#032B33" />
+          <path d="M23 34L17 40M36 35L39 42" stroke="#032B33" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+        <span>Sub-Saviours</span>
+      </a>
+
+      <div class="nav-controls">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html" class="active" aria-current="page">Play</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode">
+          <span aria-hidden="true">&#9790;</span><span class="theme-label"> Dark</span>
+        </button>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- PAGE BANNER -->
+    <section class="hero hero-compact">
+      <div class="sunbeams" aria-hidden="true"></div>
+      <div class="container hero-banner-inner">
+        <div class="sdg-pill">
+          <span class="sdg-dot" aria-hidden="true"></span>
+          <span>Sub-Saviours &bull; UN SDG 14</span>
+        </div>
+        <h1>Reef Run</h1>
+        <p class="hero-sub">
+          Swim alongside our reef wildlife, dodge drifting ocean trash, and test your Sub-Saviour reflexes.
+        </p>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+          <path class="wave-fill" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38 L1440,70 L0,70 Z" />
+          <path class="wave-stroke" d="M0,36 C240,76 480,0 720,34 C960,68 1200,8 1440,38" fill="none" stroke-width="4" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- PLAY MINIGAME -->
+    <section class="section" id="minigame">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Play Minigame</span>
+          <h2>Dodge the Trash!</h2>
+          <p>
+            Guide Splash the Hawksbill Turtle through a sunlit reef! Avoid drifting piles of rubbish and collect glowing sea-stars to boost your score.
+          </p>
+        </div>
+
+        <div class="game-shell">
+          <!-- Dedicated Screen-Reader Status Announcer (meaningful events only) -->
+          <div id="gameAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="game-hud">
+            <div class="hud-group">
+              <span class="hud-stat">Score: <strong id="scoreDisplay">0</strong></span>
+              <span class="hud-stat">Best: <strong id="bestDisplay">0</strong></span>
+              <span class="hud-stat">
+                Lives:
+                <strong id="livesHearts" aria-hidden="true">&hearts;&hearts;&hearts;</strong>
+                <span class="sr-only" id="livesText">3 of 3 lives remaining</span>
+              </span>
+            </div>
+            <div class="hud-group">
+              <button type="button" class="hud-btn" id="pauseBtn" disabled>Pause</button>
+              <button type="button" class="hud-btn" id="soundBtn" aria-pressed="true">Sound effects: On</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="reefCanvas" width="880" height="440" role="img" aria-label="Reef Run side-scrolling minigame. Move Splash the sea turtle up and down to avoid drifting trash piles and collect glowing sea-stars."></canvas>
+
+            <div class="game-overlay" id="gameOverlay">
+              <div class="overlay-card">
+                <h3 id="overlayTitle">Ready to Swim?</h3>
+                <p id="overlayText">
+                  Use <strong>Up / Down</strong> arrow keys (or <strong>W / S</strong>) on a laptop, or press the <strong>Swim Up / Dive Down</strong> buttons or drag directly on the screen on a phone.
+                </p>
+                <button type="button" class="btn btn-coral" id="startGameBtn">Start Swimming</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-controls-bar">
+            <div class="touch-pad" role="group" aria-label="Touch steering controls">
+              <button type="button" class="touch-btn" id="btnUp"><span aria-hidden="true">&uarr; </span>Swim Up</button>
+              <button type="button" class="touch-btn" id="btnDown"><span aria-hidden="true">&darr; </span>Dive Down</button>
+            </div>
+            <div class="game-tip-box" id="gameTipBox">
+              Reef Tip: Watch out for floating plastic bags — sea turtles often mistake them for jellyfish!
+            </div>
+          </div>
+
+          <!-- Accessible Text Alternative for Screen-Reader & Non-Visual Students -->
+          <details class="alt-game-guide">
+            <summary>Accessible Guide: Reef Hazards Covered in This Game</summary>
+            <ul>
+              <li><strong>Floating plastic bags:</strong> Sea turtles often mistake drifting bags for jellyfish, which can block their digestive tracts.</li>
+              <li><strong>Plastic bottles:</strong> Bottles dropped near roadside drains can be flushed out to sea and break into microplastics.</li>
+              <li><strong>Ghost fishing nets:</strong> Lost nets and monofilament line tangle flippers, fins, and coral branches for decades.</li>
+              <li><strong>Foam food boxes:</strong> Expanded foam crumbles into tiny white beads that fish and seabirds accidentally swallow.</li>
+              <li><strong>Explore interactively without the canvas game:</strong> Try the screen-reader-friendly <a href="tracker.html" class="inline-link">Waste Tracker</a> to trace how everyday bin choices protect the reef.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH CREDITS -->
+  <footer class="site-footer" id="credits">
+    <div class="container">
+      <h2 class="sr-only">Site Information and Credits</h2>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="#1698AF" stroke="#032B33" stroke-width="4" />
+              <ellipse cx="31" cy="29" rx="13" ry="9" fill="#FF6B4A" stroke="#032B33" stroke-width="3.5" />
+              <circle cx="46" cy="27" r="5" fill="#F2FCF9" stroke="#032B33" stroke-width="3" />
+            </svg>
+            <span>Sub-Saviours</span>
+          </div>
+          <p style="margin:0; max-width: 38ch;">
+            A student-friendly learning site championing <strong>UN Sustainable Development Goal 14: Life Below Water</strong>. Built for young ocean defenders and their families.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="play.html">Play</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#sources-list">Official Sources</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Credits &amp; Data Note</h3>
+          <p style="margin:0 0 0.6rem; font-size: 0.93rem;">
+            Created by the <strong>Sub-Saviours Student Team</strong> with clean 2D inline vector graphics, HTML5 Canvas, and Google Fonts (<em>Fredoka</em> &amp; <em>Plus Jakarta Sans</em>).
+          </p>
+          <p style="margin:0; font-size: 0.88rem;">
+            View our full list of verified agencies on the <a href="about.html#sources-list" class="banner-link">Official Sources</a> section.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sub-Saviours &bull; Youth Action for UN SDG 14</span>
+        <span>No personal data collected &bull; Ready for GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* =========================================
+       MINIGAME: REEF RUN (HTML5 CANVAS)
+    ========================================= */
+    (function setupGame() {
+      const canvas = document.getElementById('reefCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayText = document.getElementById('overlayText');
+      const startBtn = document.getElementById('startGameBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const scoreEl = document.getElementById('scoreDisplay');
+      const bestEl = document.getElementById('bestDisplay');
+      const livesHeartsEl = document.getElementById('livesHearts');
+      const livesTextEl = document.getElementById('livesText');
+      const tipBox = document.getElementById('gameTipBox');
+      const announcer = document.getElementById('gameAnnouncer');
+      const btnUp = document.getElementById('btnUp');
+      const btnDown = document.getElementById('btnDown');
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const FRAME_MS = 1000 / 60;
+
+      /* Respect OS Reduced Motion Preference */
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = reducedMotionQuery.matches;
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', (e) => {
+          prefersReducedMotion = e.matches;
+        });
+      }
+
+      function announce(message) {
+        if (!announcer) return;
+        announcer.textContent = '';
+        window.setTimeout(() => {
+          announcer.textContent = message;
+        }, 20);
+      }
+
+      let audioCtx = null;
+      let soundOn = true;
+
+      function playTone(type) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) {
+            const AudioCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtor) return;
+            audioCtx = new AudioCtor();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          const now = audioCtx.currentTime;
+
+          if (type === 'star') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(860, now + 0.14);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          } else if (type === 'hit') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(85, now + 0.22);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          } else if (type === 'start') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(360, now);
+            osc.frequency.exponentialRampToValueAtTime(580, now + 0.15);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.start(now);
+            osc.stop(now + 0.18);
+          }
+        } catch (_) {}
+      }
+
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'Sound effects: On' : 'Sound effects: Off';
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+      });
+
+      let bestScore = 0;
+      try {
+        bestScore = Number(localStorage.getItem('subSavioursBest')) || 0;
+      } catch (_) {}
+      bestEl.textContent = bestScore;
+
+      const gameTips = {
+        bag: 'Plastic bag alert! Turtles often mistake floating bags for jellyfish.',
+        bottle: 'Bottles washed down roadside drains end up drifting across coral reefs.',
+        net: 'Ghost fishing nets can tangle flippers and fins — always bin loose line safely.',
+        foam: 'Foam boxes crumble easily into tiny pellets that fish accidentally swallow.'
+      };
+
+      let state = 'idle';
+      let score = 0;
+      let lives = 3;
+      let speed = 4.3;
+      let elapsedFrames = 0;
+      let obstacleTimer = 0;
+      let starTimer = 0;
+      let hudTimer = 0;
+      let invulnFrames = 0;
+      let shakeFrames = 0;
+      let animId = null;
+      let lastTimestamp = null;
+
+      const keys = { up: false, down: false };
+      let pointerY = null;
+
+      const player = { x: 135, y: H / 2, r: 26, vy: 0 };
+      let obstacles = [];
+      let collectibles = [];
+      let bubbles = [];
+      let reefOffset = 0;
+
+      for (let i = 0; i < 18; i++) {
+        bubbles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 3 + Math.random() * 6,
+          vy: 0.4 + Math.random() * 0.9,
+          vx: 0.4 + Math.random() * 0.6
+        });
+      }
+
+      function clearInputs() {
+        keys.up = false;
+        keys.down = false;
+        pointerY = null;
+        btnUp.classList.remove('pressed');
+        btnDown.classList.remove('pressed');
+      }
+
+      function stopLoop() {
+        if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        lastTimestamp = null;
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = Math.floor(score);
+        bestEl.textContent = Math.floor(bestScore);
+        const safeLives = Math.max(0, lives);
+        livesHeartsEl.innerHTML = '&hearts;'.repeat(safeLives) + (safeLives < 3 ? '&#9825;'.repeat(3 - safeLives) : '');
+        livesTextEl.textContent = `${safeLives} of 3 lives remaining`;
+      }
+
+      function resetGame() {
+        clearInputs();
+        score = 0;
+        lives = 3;
+        speed = 4.3;
+        elapsedFrames = 0;
+        obstacleTimer = 0;
+        starTimer = 0;
+        hudTimer = 0;
+        invulnFrames = 0;
+        shakeFrames = 0;
+        player.y = H / 2;
+        player.vy = 0;
+        obstacles = [];
+        collectibles = [];
+        tipBox.textContent = 'Swim clear of drifting trash piles and grab glowing sea-stars (+25 pts)!';
+        updateHUD();
+      }
+
+      function startGame() {
+        stopLoop();
+        resetGame();
+        state = 'playing';
+        overlay.classList.add('hidden');
+        pauseBtn.disabled = false;
+        pauseBtn.textContent = 'Pause';
+        playTone('start');
+        announce('Reef Run started. 3 of 3 lives remaining.');
+        animId = requestAnimationFrame(loop);
+      }
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused';
+          stopLoop();
+          clearInputs();
+          pauseBtn.textContent = 'Resume';
+          overlayTitle.textContent = 'Game Paused';
+          overlayText.textContent = 'Take a breather! Click Resume whenever you are ready to keep swimming.';
+          startBtn.textContent = 'Resume Swimming';
+          overlay.classList.remove('hidden');
+          announce(`Game paused. Score ${Math.floor(score)}, ${lives} of 3 lives remaining.`);
+        } else if (state === 'paused') {
+          state = 'playing';
+          clearInputs();
+          lastTimestamp = null;
+          pauseBtn.textContent = 'Pause';
+          overlay.classList.add('hidden');
+          announce('Game resumed.');
+          animId = requestAnimationFrame(loop);
+        }
+      }
+
+      function endGame() {
+        state = 'gameover';
+        stopLoop();
+        clearInputs();
+        pauseBtn.disabled = true;
+        if (score > bestScore) {
+          bestScore = Math.floor(score);
+          try {
+            localStorage.setItem('subSavioursBest', String(bestScore));
+          } catch (_) {}
+        }
+        updateHUD();
+        const finalScore = Math.floor(score);
+        overlayTitle.textContent = 'Reef Run Complete!';
+        overlayText.innerHTML = `You scored <strong>${finalScore}</strong> points helping Splash dodge marine litter! Visit the <a href="tracker.html">Waste Tracker</a> to see how we can stop trash reaching the reef.`;
+        startBtn.textContent = 'Swim Again';
+        overlay.classList.remove('hidden');
+        announce(`Game over. Final score ${finalScore} points. Best score ${bestScore}.`);
+      }
+
+      startBtn.addEventListener('click', () => {
+        if (state === 'paused') togglePause();
+        else startGame();
+      });
+
+      pauseBtn.addEventListener('click', togglePause);
+
+      window.addEventListener('keydown', (e) => {
+        if (state !== 'playing') return;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+          e.preventDefault();
+          keys.up = true;
+        }
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          keys.down = true;
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') keys.up = false;
+        if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false;
+      });
+
+      window.addEventListener('blur', clearInputs);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearInputs();
+          if (state === 'playing') {
+            togglePause();
+          }
+        }
+      });
+
+      function bindHold(button, dir) {
+        const start = (e) => {
+          e.preventDefault();
+          if (state !== 'playing') return;
+          keys[dir] = true;
+          button.classList.add('pressed');
+        };
+        const stop = () => {
+          keys[dir] = false;
+          button.classList.remove('pressed');
+        };
+        button.addEventListener('pointerdown', start);
+        button.addEventListener('pointerup', stop);
+        button.addEventListener('pointerleave', stop);
+        button.addEventListener('pointercancel', stop);
+      }
+      bindHold(btnUp, 'up');
+      bindHold(btnDown, 'down');
+
+      function mapCanvasY(clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return ((clientY - rect.top) / rect.height) * H;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state !== 'playing') return;
+        pointerY = mapCanvasY(e.clientY);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (state !== 'playing' || pointerY === null) return;
+        pointerY = mapCanvasY(e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        pointerY = null;
+      });
+      window.addEventListener('pointercancel', () => {
+        pointerY = null;
+      });
+
+      function spawnObstacle() {
+        const types = ['bottle', 'bag', 'net', 'foam'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const radius = type === 'net' ? 34 : 28;
+        const y = 55 + Math.random() * (H - 135);
+        obstacles.push({
+          x: W + 60,
+          y,
+          r: radius,
+          type,
+          bobPhase: Math.random() * Math.PI * 2,
+          speedMult: 0.9 + Math.random() * 0.35
+        });
+      }
+
+      function spawnStar() {
+        collectibles.push({
+          x: W + 40,
+          y: 65 + Math.random() * (H - 150),
+          r: 17,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function drawBackground() {
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#0B7285');
+        grad.addColorStop(0.55, '#064E5B');
+        grad.addColorStop(1, '#043943');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(242, 252, 249, 0.08)';
+        for (let i = 0; i < 4; i++) {
+          const sx = ((i * 260 - (reefOffset * 0.25)) % (W + 240)) - 80;
+          ctx.beginPath();
+          ctx.moveTo(sx, 0);
+          ctx.lineTo(sx + 95, 0);
+          ctx.lineTo(sx - 35, H);
+          ctx.lineTo(sx - 120, H);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        bubbles.forEach((b) => {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(242, 252, 249, 0.32)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(3, 43, 51, 0.45)';
+          ctx.stroke();
+        });
+
+        const step = 180;
+        const offset = reefOffset % step;
+        ctx.fillStyle = '#032B33';
+        ctx.fillRect(0, H - 34, W, 34);
+
+        for (let x = -step; x < W + step; x += step) {
+          const rx = x - offset;
+          ctx.beginPath();
+          ctx.ellipse(rx + 90, H - 22, 110, 22, 0, Math.PI, 0);
+          ctx.fillStyle = '#064E5B';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#032B33';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(rx + 40, H - 28);
+          ctx.quadraticCurveTo(rx + 36, H - 64, rx + 52, H - 60);
+          ctx.quadraticCurveTo(rx + 60, H - 56, rx + 56, H - 42);
+          ctx.quadraticCurveTo(rx + 70, H - 56, rx + 74, H - 40);
+          ctx.lineTo(rx + 66, H - 28);
+          ctx.closePath();
+          ctx.fillStyle = '#FF6B4A';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#032B33';
+          ctx.stroke();
+        }
+      }
+
+      function drawTurtle(x, y) {
+        /* Avoid flashing under prefers-reduced-motion */
+        if (invulnFrames > 0 && !prefersReducedMotion && Math.floor(invulnFrames / 5) % 2 === 0) return;
+
+        ctx.save();
+        ctx.translate(x, y);
+        const tilt = prefersReducedMotion ? 0 : Math.max(-0.28, Math.min(0.28, player.vy * 0.045));
+        ctx.rotate(tilt);
+
+        const flap = prefersReducedMotion ? 0 : Math.sin(elapsedFrames * 0.22) * 0.22;
+
+        ctx.save();
+        ctx.translate(-26, 8);
+        ctx.rotate(-0.3 - flap);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 12, 6, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(4, -14);
+        ctx.rotate(-0.5 + flap);
+        ctx.beginPath();
+        ctx.ellipse(8, -8, 16, 7, -0.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 28, 19, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF6B4A';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-12, -5);
+        ctx.lineTo(0, -11);
+        ctx.lineTo(12, -5);
+        ctx.lineTo(10, 8);
+        ctx.lineTo(-10, 8);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(242, 252, 249, 0.35)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(32, -3, 13, 10, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#F2FCF9';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(37, -5, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#032B33';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(36, 1, 5, 0.2, Math.PI * 0.75);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(4, 14);
+        ctx.rotate(0.45 - flap);
+        ctx.beginPath();
+        ctx.ellipse(8, 6, 15, 7, 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#1698AF';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+        ctx.restore();
+
+        /* Steady shield ring instead of blinking when reduced motion is enabled */
+        if (invulnFrames > 0 && prefersReducedMotion) {
+          ctx.beginPath();
+          ctx.arc(8, 0, 44, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(242, 252, 249, 0.16)';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#F2FCF9';
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawObstacle(o) {
+        ctx.save();
+        ctx.translate(o.x, o.y);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+
+        if (o.type === 'bottle') {
+          ctx.rotate(-0.25);
+          ctx.fillStyle = '#D8F3EC';
+          ctx.beginPath();
+          ctx.roundRect(-22, -12, 34, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#FF6B4A';
+          ctx.beginPath();
+          ctx.roundRect(12, -6, 10, 10, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.rotate(0.55);
+          ctx.fillStyle = '#F2FCF9';
+          ctx.beginPath();
+          ctx.roundRect(-14, -22, 28, 16, 5);
+          ctx.fill();
+          ctx.stroke();
+        } else if (o.type === 'bag') {
+          ctx.fillStyle = 'rgba(242, 252, 249, 0.9)';
+          ctx.beginPath();
+          ctx.moveTo(-20, -18);
+          ctx.quadraticCurveTo(0, -28, 20, -16);
+          ctx.lineTo(24, 16);
+          ctx.quadraticCurveTo(8, 8, 0, 20);
+          ctx.quadraticCurveTo(-12, 10, -24, 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-8, -18, 6, Math.PI, 0);
+          ctx.arc(8, -18, 6, Math.PI, 0);
+          ctx.stroke();
+        } else if (o.type === 'net') {
+          ctx.fillStyle = '#032B33';
+          ctx.globalAlpha = 0.25;
+          ctx.beginPath();
+          ctx.arc(0, 0, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#032B33';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let i = -20; i <= 20; i += 10) {
+            ctx.moveTo(i, -24);
+            ctx.lineTo(i + 6, 24);
+            ctx.moveTo(-24, i);
+            ctx.lineTo(24, i - 5);
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 28, 0, Math.PI * 2);
+          ctx.strokeStyle = '#FF6B4A';
+          ctx.lineWidth = 3.5;
+          ctx.stroke();
+        } else {
+          ctx.rotate(0.15);
+          ctx.fillStyle = '#F2FCF9';
+          ctx.beginPath();
+          ctx.roundRect(-24, -14, 44, 24, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-24, -2);
+          ctx.lineTo(20, -2);
+          ctx.stroke();
+          ctx.fillStyle = '#FFE4DC';
+          ctx.beginPath();
+          ctx.roundRect(-14, -24, 30, 14, 4);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawStar(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        if (!prefersReducedMotion) {
+          ctx.rotate(elapsedFrames * 0.04 + c.phase);
+        }
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const innerAngle = outerAngle + Math.PI / 5;
+          const ox = Math.cos(outerAngle) * c.r;
+          const oy = Math.sin(outerAngle) * c.r;
+          const ix = Math.cos(innerAngle) * (c.r * 0.48);
+          const iy = Math.sin(innerAngle) * (c.r * 0.48);
+          if (i === 0) ctx.moveTo(ox, oy);
+          else ctx.lineTo(ox, oy);
+          ctx.lineTo(ix, iy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#F2FCF9';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#032B33';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FF6B4A';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function update(dt) {
+        elapsedFrames += dt;
+        reefOffset += speed * dt;
+        score += 0.14 * dt;
+        speed = Math.min(8.5, 4.3 + score * 0.004);
+
+        if (invulnFrames > 0) invulnFrames = Math.max(0, invulnFrames - dt);
+        if (shakeFrames > 0) shakeFrames = Math.max(0, shakeFrames - dt);
+
+        const accel = 0.85 * dt;
+        if (keys.up) player.vy -= accel;
+        if (keys.down) player.vy += accel;
+
+        if (pointerY !== null) {
+          const diff = pointerY - player.y;
+          player.vy += Math.max(-1.4, Math.min(1.4, diff * 0.08)) * dt;
+        }
+
+        player.vy *= Math.pow(0.86, dt);
+        player.y += player.vy * dt;
+        player.y = Math.max(40, Math.min(H - 68, player.y));
+
+        bubbles.forEach((b) => {
+          b.y -= b.vy * dt;
+          b.x -= b.vx * dt;
+          if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
+          if (b.x < -10) { b.x = W + 10; }
+        });
+
+        const spawnInterval = Math.max(46, 86 - score * 0.05);
+        obstacleTimer += dt;
+        if (obstacleTimer >= spawnInterval) {
+          obstacleTimer -= spawnInterval;
+          spawnObstacle();
+        }
+
+        starTimer += dt;
+        if (starTimer >= 145) {
+          starTimer -= 145;
+          spawnStar();
+        }
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.x -= speed * o.speedMult * dt;
+          if (!prefersReducedMotion) {
+            o.y += Math.sin(elapsedFrames * 0.06 + o.bobPhase) * 0.7 * dt;
+          }
+
+          const dist = Math.hypot(o.x - player.x, o.y - player.y);
+          if (dist < o.r + player.r - 8 && invulnFrames === 0) {
+            lives--;
+            invulnFrames = 80;
+            shakeFrames = prefersReducedMotion ? 0 : 14;
+            playTone('hit');
+            tipBox.textContent = gameTips[o.type];
+            obstacles.splice(i, 1);
+            updateHUD();
+            if (lives <= 0) {
+              endGame();
+              return;
+            }
+            announce(`${gameTips[o.type]} ${lives} of 3 lives remaining.`);
+            continue;
+          }
+          if (o.x < -70) obstacles.splice(i, 1);
+        }
+
+        for (let i = collectibles.length - 1; i >= 0; i--) {
+          const c = collectibles[i];
+          c.x -= speed * 0.95 * dt;
+          const dist = Math.hypot(c.x - player.x, c.y - player.y);
+          if (dist < c.r + player.r) {
+            score += 25;
+            playTone('star');
+            tipBox.textContent = 'Nice swim! +25 bonus points for keeping the reef vibrant!';
+            collectibles.splice(i, 1);
+            updateHUD();
+            continue;
+          }
+          if (c.x < -40) collectibles.splice(i, 1);
+        }
+
+        hudTimer += dt;
+        if (hudTimer >= 6) {
+          hudTimer -= 6;
+          updateHUD();
+        }
+      }
+
+      function render() {
+        ctx.save();
+        if (shakeFrames > 0 && !prefersReducedMotion) {
+          ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8);
+        }
+        drawBackground();
+        collectibles.forEach(drawStar);
+        obstacles.forEach(drawObstacle);
+        drawTurtle(player.x, player.y);
+        ctx.restore();
+      }
+
+      function loop(timestamp) {
+        if (state !== 'playing') return;
+        const dt = lastTimestamp === null
+          ? 1
+          : Math.min(2.5, Math.max(0.1, (timestamp - lastTimestamp) / FRAME_MS));
+        lastTimestamp = timestamp;
+
+        update(dt);
+        render();
+        if (state === 'playing') {
+          animId = requestAnimationFrame(loop);
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
