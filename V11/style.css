@@ -2057,95 +2057,6 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
-/* =====================
-   REEF RUN THUMBNAIL
-===================== */
-.hero-banner-split {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  align-items: center;
-  gap: 2rem;
-}
-
-.reef-banner-thumb {
-  margin: 0;
-  justify-self: end;
-  width: 100%;
-  max-width: 280px;
-  background: var(--seafoam);
-  border: 4px solid var(--teal-ink);
-  border-radius: var(--radius-md);
-  box-shadow: 6px 6px 0 var(--teal-ink);
-  overflow: hidden;
-  transition: transform 0.16s ease;
-}
-
-.reef-banner-thumb:hover {
-  transform: translateY(-4px);
-}
-
-.reef-banner-thumb img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.preview-feature-row {
-  display: grid;
-  grid-template-columns: 1fr 156px;
-  align-items: center;
-  gap: 1.15rem;
-  flex: 1;
-}
-
-.preview-feature-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.preview-thumb-frame {
-  margin: 0;
-  background: var(--seafoam-mid);
-  border: var(--outline);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-.preview-thumb-frame img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-@media (max-width: 720px) {
-  .hero-banner-split {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-  }
-
-  .reef-banner-thumb {
-    justify-self: start;
-    max-width: 240px;
-  }
-}
-
-@media (max-width: 560px) {
-  .preview-feature-row {
-    grid-template-columns: 1fr;
-  }
-
-  .preview-thumb-frame {
-    max-width: 220px;
-  }
-}
-
 /* Comprehensive Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2162,7 +2073,6 @@ h1, h2, h3, h4, .font-display {
   .problem-card:hover,
   .preview-card:hover,
   .sighting-card:hover,
-  .reef-banner-thumb:hover,
   .btn:hover,
   .btn:active,
   .choice-option input:checked + .choice-label,
